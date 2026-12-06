@@ -48,6 +48,6 @@ CMSを使わず軽量なHTML/CSSで構築されています。詳細な一覧は
 <div class="container">
 <p>〒630-8305 奈良市東紀寺町1丁目60-1</p>
 <p><a href="https://maps.app.goo.gl/8zeACxxbkrBPJu17A?g_st=ac" target="_blank" rel="noopener noreferrer" class="map-link">🌐 Googleマップアプリを開く</a></p>
-<p class="copyright">&copy; 2026　奈良女子大学附属中等教育学校 鉄道同好会</p>
+<p class="copyright">&copy; 奈良女子大学附属中等教育学校 鉄道同好会</p>
 </div>
 
