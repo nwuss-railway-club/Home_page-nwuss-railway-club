@@ -10,7 +10,7 @@
 ---
 
 ## 🚃 同好会について / About Us
-奈良女子大学附属中等教育学校（NWUSS）鉄道同好会の公式Webサイト管理リポジトリです。「〜 ゆる〜く、楽しく、活動しております 〜」をモットーに、模型鉄、乗り鉄・撮り鉄、描き鉄・音鉄、路線図・ダイヤ作成など幅広いジャンルで活動しています。
+奈良女子大学附属中等教育学校（NWUSS）鉄道同好会の公式Webサイト管理リポジトリです。模型鉄、乗り鉄・撮り鉄、描き鉄・音鉄、路線図・ダイヤ作成など幅広いジャンルで活動しています。
 *(This repository manages the official website of the NWUSS Railway Club, welcoming both enthusiasts and beginners under our relaxed motto.)*
 
 ## 📁 ファイル構成 / Directory Structure
