@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nwuss-railway-club.github.io/Home_page-nwuss-railway-club/sitemap.xml
