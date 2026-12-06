@@ -45,9 +45,9 @@ CMSを使わず軽量なHTML/CSSで構築されています。詳細な一覧は
 </div>
 
 ---
-
-<div align="center">
-  <p><strong>奈良女子大学附属中等教育学校 鉄道同好会 / NWUSS Railway Club</strong></p>
-  <p>📍 〒630-8305 奈良県奈良市東紀寺町1丁目60-1</p>
-  <sub>©  奈良女子大学附属中等教育学校 鉄道同好会</sub>
+<div class="container">
+<p>〒630-8305 奈良市東紀寺町1丁目60-1</p>
+<p><a href="https://maps.app.goo.gl/8zeACxxbkrBPJu17A?g_st=ac" target="_blank" rel="noopener noreferrer" class="map-link">🌐 Googleマップアプリを開く</a></p>
+<p class="copyright">&copy; 2026<script>const y = new Date().getFullYear(); if (y > 2026) document.write('-' + y);</script> 奈良女子大学附属中等教育学校 鉄道同好会</p>
 </div>
+
