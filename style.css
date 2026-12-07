@@ -743,3 +743,181 @@ h2 {
     border-top: 1px dashed #e9ecef; /* 日本語と英語の区切り線 */
     padding-top: 8px;
 }
+/* ==========================================
+   🚃 難読駅名クイズ（横スライド・カルーセル版）
+   ========================================== */
+.quiz-carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+    background: #f8f9fa;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+/* 上部の進行状況バー */
+.quiz-progress-bar {
+    background: #004098;
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.quiz-level-badge {
+    background: #ffd700;
+    color: #222;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+/* 横に並ぶスライドのトラック */
+.quiz-track {
+    display: flex;
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 100%;
+}
+
+/* 各問題のスライド1枚分 */
+.quiz-slide {
+    min-width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.quiz-q-title {
+    font-size: 1.15rem !important;
+    color: #222 !important;
+    margin-bottom: 15px !important;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 選択肢の大きなボタン */
+.quiz-option-label {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.quiz-option-label:hover {
+    background: #e8f1f5;
+    border-color: #004098;
+}
+
+.quiz-option-label:has(input:checked) {
+    background: #e8f1f5;
+    border-color: #004098;
+    color: #004098;
+    box-shadow: 0 2px 6px rgba(0, 64, 152, 0.15);
+}
+
+.quiz-option-label input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    accent-color: #004098;
+    cursor: pointer;
+}
+
+/* 下部のナビゲーション（前へ・次へボタン） */
+.quiz-nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #e9ecef;
+    border-top: 1px solid #dee2e6;
+}
+
+.quiz-nav-btn {
+    background: #fff;
+    color: #004098;
+    border: 2px solid #004098;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quiz-nav-btn:hover:not(:disabled) {
+    background: #004098;
+    color: #fff;
+}
+
+.quiz-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.quiz-nav-btn.primary {
+    background: #004098;
+    color: #fff;
+}
+
+.quiz-nav-btn.primary:hover {
+    background: #002d6b;
+    border-color: #ffd700;
+}
+
+/* 結果スライド内のデザイン */
+.quiz-score {
+    font-size: 1.4rem !important;
+    font-weight: bold;
+    color: #004098 !important;
+    margin-bottom: 10px !important;
+}
+
+.quiz-answer-list {
+    max-height: 220px;
+    overflow-y: auto;
+    background: #fff;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+/* 1問ごとの即時正誤判定ボックス */
+.quiz-instant-feedback {
+    display: none;
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.quiz-instant-feedback.correct {
+    background-color: #d1e7dd;
+    border-left: 5px solid #198754;
+    color: #0f5132;
+}
+.quiz-instant-feedback.wrong {
+    background-color: #f8d7da;
+    border-left: 5px solid #dc3545;
+    color: #842029;
+}
+/* ロックされた選択肢の見た目 */
+.quiz-option-label.locked {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
