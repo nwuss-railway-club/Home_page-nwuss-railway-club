@@ -113,11 +113,11 @@
 <div class="blog-recent-container">
     <h3>🗒 最近の記事（最新5件）</h3>
     <ul class="blog-recent-list">
+        <li><a href="#post-20261207"><span class="recent-date">2026/12/07</span>奈良の難読駅名クイズ！</a></li>
         <li><a href="#post-20261201"><span class="recent-date">2026/12/01</span>最近の活動について</a></li>
         <li><a href="#post-20261012"><span class="recent-date">2026/10/12</span> 学園祭の総括</a></li>
         <li><a href="#post-20261001"><span class="recent-date">2026/10/01</span> 同好会が崩壊寸前です</a></li>
         <li><a href="#post-20260925"><span class="recent-date">2026/09/25</span> ブログを書いてと頼まれまして。</a></li>
-        <li><a href="#post-20260924"><span class="recent-date">2026/09/24</span> ついに鉄道同好会のホームページが開設されました！</a></li>
         <!-- 記事が増えたらここに最新のものを5件まで並べます -->
     </ul>
     <!-- 5件以上前の過去記事を見られるリンク -->
@@ -130,6 +130,263 @@
         
 
         <!-- ここからブログを追加していく。入れたい写真もアップロードしてください‼‼📄 記事のまとまり（新しい記事を上に足していきます） -->
+        <article class="blog-post" id="post-20261207">
+            <header class="post-header">
+                <span class="post-date">2026年12月07日</span>
+                <span class="post-category">識別:H</span>
+                <h3 class="post-title">奈良の難読駅名クイズ！</h3>
+            </header>
+
+            <div class="post-content">
+                <p>どうもこんにちは。識別:Hです。</p>
+                <p>今回は個人的な息抜き＆暇つぶしとして、<strong>「奈良の難読駅名クイズ」</strong>を作ってみました！</p>
+                <p>私たちの学校がある奈良県は歴史が古いだけあって、初見ではなかなか読めない駅名が各地に点在しています。選択肢を選んで「答え合わせ ▶」を押すとすぐに正誤判定ができるので、全9問ぜひ挑戦してみてください！</p>
+                <div class="quiz-carousel-wrapper" id="auto-quiz-app"></div>
+
+                <script>
+                    const quizData = [
+                        {
+                            level: "初級編",
+                            question: "京終（JR万葉まほろば線）",
+                            options: ["① きょうしゅう", "② きょうばて", "③ けいしゅう"],
+                            answer: 1,
+                            desc: "学校からも近い駅。「平城京の果て」が名前の由来です！"
+                        },
+                        {
+                            level: "初級編",
+                            question: "菖蒲池（近鉄奈良線）",
+                            options: ["① しょうぶいけ", "② あやめいけ", "③ しょうぶち"],
+                            answer: 1,
+                            desc: "「しょうぶいけ」と読み間違えやすいトラップ駅名です！"
+                        },
+                        {
+                            level: "初級編",
+                            question: "帯解（JR万葉まほろば線）",
+                            options: ["① たいかい", "② おびとき", "③ おびとけ"],
+                            answer: 2,
+                            desc: "「たいかい」ではなく、安産祈願の帯解寺が由来です！"
+                        },
+                        {
+                            level: "中級編",
+                            question: "平城山（JR大和路線）",
+                            options: ["① へいじょうやま", "② ならやま", "③ ひらきやま"],
+                            answer: 1,
+                            desc: "近鉄の平城は「へいじょう」ですが、JRの平城山は「ならやま」と読みます！"
+                        },
+                        {
+                            level: "中級編",
+                            question: "結崎（近鉄橿原線）",
+                            options: ["① ゆうざき", "② ゆいざき", "③ むすびざき"],
+                            answer: 0,
+                            desc: "「ゆいざき」ではなく「ゆうざき」。県外の人には意外と読めない駅です！"
+                        },
+                        {
+                            level: "中級編",
+                            question: "六田（近鉄吉野線）",
+                            options: ["① ろくだ", "② むつだ", "③ むだ"],
+                            answer: 2,
+                            desc: "「ろくだ」ではなく「むだ」。特急も停車する吉野線の主要駅です！"
+                        },
+                        {
+                            level: "上級編",
+                            question: "櫟本（JR万葉まほろば線）",
+                            options: ["① らくもと", "② いちのもと", "③ くぬぎもと"],
+                            answer: 1,
+                            desc: "「櫟」の漢字からして初見殺し。万葉まほろば線は難読駅名の宝庫です！"
+                        },
+                        {
+                            level: "上級編",
+                            question: "忍海（近鉄御所線）",
+                            options: ["① しのぶうみ", "② にんかい", "③ おしみ"],
+                            answer: 2,
+                            desc: "「しのぶうみ」ではありません！奈良の難読駅ランキング常連の最難関駅です！"
+                        },
+                        {
+                            level: "上級編",
+                            question: "掖上（JR和歌山線）",
+                            options: ["① わきがみ", "② やがみ", "③ えきがみ"],
+                            answer: 0,
+                            desc: "「掖」は「わき」と読みます。ここまで読めたら立派な奈良通です！"
+                        }
+                    ];
+
+                    (function() {
+                        const app = document.getElementById("auto-quiz-app");
+                        const total = quizData.length;
+                        let currentSlide = 0;
+                        let answeredFlags = new Array(total).fill(false);
+
+                        let slidesHTML = "";
+                        let summaryHTML = "<strong>【全問の正解とひとくち解説】</strong><br>";
+
+                        quizData.forEach((item, idx) => {
+                            let optionsHTML = item.options.map((opt, optIdx) => 
+                                `<label class="quiz-option-label"><input type="radio" name="auto_q_${idx}" value="${optIdx}"> ${opt}</label>`
+                            ).join("");
+
+                            slidesHTML += `
+                                <div class="quiz-slide">
+                                    <p class="quiz-q-title"><strong>第${idx + 1}問：${item.question}</strong></p>
+                                    <div class="quiz-options">${optionsHTML}</div>
+                                    <div class="quiz-instant-feedback" id="auto-fb-${idx}"></div>
+                                </div>`;
+
+                            const shortTitle = item.question.split("（")[0];
+                            const ansText = item.options[item.answer].replace(/^[①②③④⑤]\s*/, "");
+                            summaryHTML += `第${idx + 1}問：<strong>${shortTitle}（${ansText}）</strong>：${item.desc}<br>`;
+                        });
+
+                        slidesHTML += `
+                            <div class="quiz-slide">
+                                <p id="auto-score-text" class="quiz-score"></p>
+                                <p id="auto-comment-text" style="margin-bottom: 12px;"></p>
+                                <div class="quiz-answer-list">${summaryHTML}</div>
+                                <div style="text-align: center; margin-top: 15px;">
+                                    <button type="button" class="quiz-nav-btn primary" id="auto-reset-btn" style="padding: 12px 24px; font-size: 1rem;">
+                                        🔄 最初からもう一度挑戦する
+                                    </button>
+                                </div>
+                            </div>`;
+
+                        app.innerHTML = `
+                            <div class="quiz-progress-bar">
+                                <span id="auto-progress-text">第 1 問 / 全 ${total} 問</span>
+                                <span id="auto-level-badge" class="quiz-level-badge">${quizData[0].level}</span>
+                            </div>
+                            <div class="quiz-track" id="auto-track">${slidesHTML}</div>
+                            <div class="quiz-nav-footer">
+                                <button type="button" class="quiz-nav-btn" id="auto-prev-btn" disabled>◀ 前へ</button>
+                                <button type="button" class="quiz-nav-btn primary" id="auto-next-btn">答え合わせ ▶</button>
+                            </div>`;
+
+                        const track = document.getElementById("auto-track");
+                        const prevBtn = document.getElementById("auto-prev-btn");
+                        const nextBtn = document.getElementById("auto-next-btn");
+                        const progressText = document.getElementById("auto-progress-text");
+                        const levelBadge = document.getElementById("auto-level-badge");
+
+                        function updateView() {
+                            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                            prevBtn.disabled = (currentSlide === 0);
+
+                            if (currentSlide < total) {
+                                progressText.textContent = `第 ${currentSlide + 1} 問 / 全 ${total} 問`;
+                                levelBadge.textContent = quizData[currentSlide].level;
+                                nextBtn.style.display = "inline-block";
+                                nextBtn.textContent = !answeredFlags[currentSlide] ? "答え合わせ ▶" : (currentSlide === total - 1 ? "結果を見る！ ▶" : "次の問題へ ▶");
+                            } else {
+                                progressText.textContent = "クイズ終了！";
+                                levelBadge.textContent = "結果発表";
+                                nextBtn.style.display = "none";
+                                showResult();
+                            }
+                        }
+
+                        function showResult() {
+                            let score = 0;
+                            quizData.forEach((item, idx) => {
+                                const sel = app.querySelector(`input[name="auto_q_${idx}"]:checked`);
+                                if (sel && parseInt(sel.value) === item.answer) score++;
+                            });
+                            document.getElementById("auto-score-text").textContent = `結果は…… ${total}問中 ${score} 問正解！`;
+                            const rate = score / total;
+                            const commentEl = document.getElementById("auto-comment-text");
+                            if (rate <= 0.35) commentEl.innerHTML = "<strong>判定：まだまだこれから！</strong><br>ぜひ実際に電車に乗って奈良の路線を巡ってみましょう〜！挑戦していただきありがとうございました。";
+                            else if (rate <= 0.7) commentEl.innerHTML = "<strong>判定：なかなかの奈良通！</strong><br>通学レベルはバッチリです。あと一歩で鉄道マスターですね！挑戦していただきありがとうございました。";
+                            else if (rate < 1) commentEl.innerHTML = "<strong>判定：立派な鉄道愛好者！</strong><br>かなりの知識量です！挑戦していただきありがとうございました。";
+                            else commentEl.innerHTML = "<strong>判定：全問正解！奈良の鉄道マスター！</strong><br>おめでとうございます！さすがです！挑戦していただきありがとうございました。";
+                        }
+
+                        nextBtn.addEventListener("click", () => {
+                            if (currentSlide < total && !answeredFlags[currentSlide]) {
+                                const sel = app.querySelector(`input[name="auto_q_${currentSlide}"]:checked`);
+                                if (!sel) { alert("選択肢を選んでからボタンを押してね！"); return; }
+
+                                                                answeredFlags[currentSlide] = true;
+                                app.querySelectorAll(`input[name="auto_q_${currentSlide}"]`).forEach(r => {
+                                    r.disabled = true;
+                                    r.parentElement.classList.add("locked");
+                                });
+
+                                const item = quizData[currentSlide];
+                                const fb = document.getElementById(`auto-fb-${currentSlide}`);
+                                const isCorrect = parseInt(sel.value) === item.answer;
+                                fb.className = `quiz-instant-feedback ${isCorrect ? "correct" : "wrong"}`;
+                                fb.innerHTML = `<strong>${isCorrect ? "⭕ 正解！" : "❌ 不正解…"}</strong>（正解：<strong>${item.options[item.answer]}</strong>）<br>${item.desc}`;
+                                fb.style.display = "block";
+                                nextBtn.textContent = (currentSlide === total - 1) ? "結果を見る！ ▶" : "次の問題へ ▶";
+                            } else if (currentSlide < total) {
+                                currentSlide++;
+                                updateView();
+                            }
+                        });
+
+                        prevBtn.addEventListener("click", () => {
+                            if (currentSlide > 0) { currentSlide--; updateView(); }
+                        });
+
+                        document.getElementById("auto-reset-btn").addEventListener("click", () => {
+                            answeredFlags.fill(false);
+                            app.querySelectorAll('input[type="radio"]').forEach(r => {
+                                r.checked = false;
+                                r.disabled = false;
+                                r.parentElement.classList.remove("locked");
+                            });
+                            app.querySelectorAll('.quiz-instant-feedback').forEach(fb => {
+                                fb.style.display = "none";
+                                fb.innerHTML = "";
+                            });
+                            currentSlide = 0;
+                            updateView();
+                        });
+
+                        let touchStartX = 0;
+                        app.addEventListener("touchstart", e => { touchStartX = e.changedTouches.screenX; }, {passive: true});
+                        app.addEventListener("touchend", e => {
+                            const diff = touchStartX - e.changedTouches.screenX;
+                            if (diff > 50 && currentSlide < total && answeredFlags[currentSlide]) { currentSlide++; updateView(); }
+                            else if (diff < -50 && currentSlide > 0) { currentSlide--; updateView(); }
+                        }, {passive: true});
+                    })();
+                </script>
+
+                <p>以上、識別:Hでした！また次回及び過去の更新もぜひご覧ください！</p>
+                <p>※初級・中級・上級などは個人の偏見により、つけられている可能性があります。</p>
+            </div>
+        </article>
+
+
+        <article class="blog-post"id="post-20261201">
+            <header class="post-header">
+                <span class="post-date">2026年12月01日</span>
+                <span class="post-category">会長の呟き</span>
+                <h3 class="post-title">最近の活動について</h3>
+            </header>
+
+            <div class="post-content">
+                <p>どうもこんにちは。会長です。</p>
+                <p>いやぁ、皆様お久しぶりでございます。Twitterの方は若干稼働していたものの、ウェブサイト更新を殆どせず1ヶ月以上経過してしまいましたｗ。検索時に1番上に鎮座するGoogleのAIが当サイトの概要をまとめていたのですが、「この頃は更新されていないようです」。はい、その通りでございます（笑）。皆様お元気でしたか?　ということで、AIさんに更新をアピールしつつ、今回は同好会、その他近況をまとめたいと思います。</p>
+                <p></p>
+                <p><strong>～学園祭でやる気が消え去る～</strong></p>
+                <p>前回のブログ投稿（<a href="#post-20261012"><span class="recent-date">2026/10/12</span> 学園祭の総括</a>）で学園祭が修羅場だったお話をまとめました。当同好会一大イベントが学園祭で、日々の活動がコレの準備と言っても過言ではない（過　言　で　す）のですが、つまり裏を返せば学園祭が終わるとしばらく魂が抜けてしまいまうわけです。例年2学期は活動がほとんど無いという情報から察して頂ける通り、やることがないんですよねぇ。これはマズい。ということで今年は（<s>別にやることはありませんが</s>）とりあえず会だけでも開こうということで、2週に1回ぐらいのペースで集会を開きました。</p>
+                <p>何をやるか?　特にこれをやる、これのために集会を開いた、ということはありませんので、皆さん好きなように雑談したり、絵を描いたりしていただきました。唯一の企画ものといえば……</p>
+                <p><strong>～近鉄クイズ～</strong></p>
+                <p>こちらですね、活動マンネリ化防止企画ですけれども、ﾜﾀｸｼの計画がホワイトチョコぐらい甘かったせいで超グダグダになりアララララ（笑）。その日に使ったスライドの一部を載せておきます。正答率が低かったのはやはり走行音クイズでしたね。（かくいう出題者のﾜﾀｸｼも解ける気がしません。<s>誰が分かんねん</s>）</p>
+                <p>別にどこがグダグダだったかは書きませんヨー、ｼﾞｭﾝﾋﾞﾌﾞｿｸｯﾃﾜｹﾃﾞﾊｱﾘﾏｾﾝｶﾗﾈ…。</p>
+<div class="post-image">
+                    <img src="images/blog20261201(1).png" alt="近鉄クイズ">
+                    <p class="image-caption">正解は、↓</p>
+                    <img src="images/blog20261201(2).png" alt="近鉄クイズ解答">
+                    <p class="image-caption">分かるかーーーーーー!!</p></div>
+                <p><strong>～パソコンが、きたっ!!!～</strong></p>
+                <p>ここから滅茶苦茶個人的な話になります。当校は高校にあたる後期課程（4年生）からは学校貸与のパソコン(所謂学パソ)ではなく、個人所有のパソコンを持ってきて使うことになります。要するにパソコンを持ってない人は買うことになるわけですね。家にパソコンが1台も無いﾜﾀｸｼは購入しないといけない ^v^ のですが、個人的にパソコンに求める条件が　①イラレがサクサク動く　②BVEが動く　特にBVEに関しては同好会にBVEユーザーが(鉄道同好会にしては珍しく)1人もいないのでY氏にお願いして動作確認をしていただきました。ﾜﾀｸｼが買おうとしていたパソコンとだいたいスペックが一緒だったのでかなり参考になりました(尚、データによりけりですがサクサク、ヌルヌル動きます。感動(；ω；))。そして、ここ最近集会でBVE運転会が開催されてます(笑)。皆様運転がお上手で、始発駅はオーバーランするものと思っている会長、顔がありません(+o+)</p>
+                <p></p>
+                <p>今回はネタ切れがとんでもないのでこの辺で終わりにしようと思います。</p>
+                <p></p>
+                <p>次は何を話そうか(冬休みは頑張って更新するぞ～…‼)。またご覧ください!</p>
+                <p style="text-align: right">最後までお読みいただきありがとうございました。</p>
+            </div>
+        </article>
         
         <article class="blog-post"id="post-20261201">
             <header class="post-header">
