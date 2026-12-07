@@ -1,103 +1,265 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ページが見つかりません (404 Not Found) | 奈良女子大学附属中等教育学校 鉄道同好会</title>
-  <link rel="stylesheet" href="/Home_page-nwuss-railway-club/style.css">
-  <style>
-    .error-wrapper {
-      max-width: 760px;
-      margin: 60px auto;
-      padding: 0 20px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ページが見つかりません (404 Not Found) | 奈良女子大学附属中等教育学校 鉄道同好会</title>
+    <style>
+        /* ==========================================
+           🔑 同好会公式の共通デザインベース
+           ========================================== */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 60px;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f7f9fa; /* 背景の薄いグレー */
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
 
-    .error-box {
-      background-color: #ffffff;
-      border-top: 5px solid #004098;
-      border-radius: 6px;
-      padding: 40px 30px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
+        /* 📸 写真ヘッダーCSS */
+        .header-image-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background-color: #004098; /* 写真の読み込みが遅いときのベースカラー */
+            overflow: hidden;
+        }
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* 40%の黒透明 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+        .header-overlay h1 {
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            margin-bottom: 10px;
+        }
+        .header-overlay h1 span {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #ffd700; /* 金色の「鉄道同好会」 */
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
 
-    .error-code {
-      font-size: 3.5rem;
-      font-weight: bold;
-      color: #004098;
-      line-height: 1.1;
-      margin: 0 0 10px;
-      letter-spacing: 0.05em;
-    }
+        /* 🧭 ナビゲーションメニューCSS */
+        .global-nav {
+            background-color: #004098;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .global-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .global-nav li {
+            flex: 1;
+            text-align: center;
+        }
+        .global-nav a {
+            display: block;
+            padding: 15px 10px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+        .global-nav a:hover, 
+        .global-nav a.active {
+            background-color: #002d6b;
+            border-bottom: 3px solid #ffd700;
+        }
 
-    .error-title {
-      font-size: 1.4rem;
-      font-weight: bold;
-      color: #222222;
-      margin: 0 0 20px;
-      padding-bottom: 15px;
-      border-bottom: 1px solid #e0e0e0;
-    }
+        /* 📝 白枠カード型（section）デザインCSS */
+        section {
+            background: #fff; /* 真っ白な背景 */
+            padding: 30px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* 淡い影 */
+        }
+        h2 {
+            color: #004098;
+            border-left: 5px solid #004098; /* 左側の青い縦線 */
+            padding-left: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
 
-    .error-text {
-      color: #444444;
-      font-size: 1rem;
-      line-height: 1.8;
-      text-align: left;
-      max-width: 560px;
-      margin: 0 auto 30px;
-    }
+        /* ✨ 水色背景＋緑ラインのボックスCSS */
+        .welcome-box {
+            background-color: #e8f1f5;
+            border-left: 4px solid #2a9d8f;
+            padding: 15px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+            border-radius: 0 4px 4px 0;
+        }
+        .maintenance-p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
 
-    .error-text-en {
-      color: #666666;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      text-align: left;
-      max-width: 560px;
-      margin: 0 auto 35px;
-      padding-top: 15px;
-      border-top: 1px dashed #dddddd;
-    }
+        /* 👣 フッターCSS */
+        .main-footer {
+            background: #2b2d42;
+            color: #adb5bd;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
 
-    .back-home-btn {
-      display: inline-block;
-      background-color: #004098;
-      color: #ffffff !important;
-      text-decoration: none;
-      font-weight: bold;
-      padding: 12px 32px;
-      border-radius: 4px;
-      font-size: 1rem;
-      transition: background-color 0.2s;
-    }
+        /* ⏳ 砂時計の回転アニメーション設定 */
+        .hourglass-rotate {
+            display: inline-block;
+            animation: hourglassAnimation 2.5s ease-in-out infinite;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+        @keyframes hourglassAnimation {
+            0% { transform: rotate(0deg); }
+            90% { transform: rotate(180deg); }
+            100% { transform: rotate(180deg); }
+        }
 
-    .back-home-btn:hover {
-      background-color: #002d6b;
-    }
+        /* 🔒 免責事項ポップアップシステムCSS */
+        .big-disclaimer-wrapper { position: absolute; top: 15px; right: 15px; z-index: 200; }
+        .popup-check { display: none; }
+        .popup-open-btn { display: inline-block; background: rgba(0, 0, 0, 0.7); color: #fff; padding: 8px 16px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.5); transition: all 0.2s; user-select: none; }
+        .popup-open-btn:hover { background: #004098; border-color: #ffd700; transform: translateY(-1px); }
+        .popup-overlay-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center; z-index: 9999; visibility: hidden; opacity: 0; transition: all 0.3s ease; }
+        .popup-content-window { background: #fff; width: 90%; max-width: 650px; max-height: 85vh; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; overflow: hidden; transform: translateY(-30px); transition: transform 0.3s ease; }
+        .popup-check:checked ~ .popup-overlay-bg { visibility: visible; opacity: 1; }
+        .popup-check:checked ~ .popup-overlay-bg .popup-content-window { transform: translateY(0); }
+        .popup-header { background: #004098; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: relative; }
+        .popup-header h2 { color: #fff !important; border-left: none !important; padding-left: 0 !important; margin-bottom: 0 !important; font-size: 1.3rem !important; }
+        .popup-close-x { font-size: 1.5rem; color: rgba(255, 255, 255, 0.7); cursor: pointer; }
+        .popup-close-x:hover { color: #ffd700; }
+        .popup-body { padding: 25px; overflow-y: auto; text-align: left; }
+        .popup-section-item { margin-bottom: 20px; background: #f8f9fa; padding: 15px; border-radius: 6px; border-left: 4px solid #5c677d; }
+        .popup-section-item h3 { font-size: 1rem; color: #222; margin-bottom: 8px; }
+        .popup-section-item p { font-size: 0.9rem; color: #444; line-height: 1.6; }
+        .popup-body .eng-text { font-size: 0.8rem; color: #666; font-style: italic; line-height: 1.5; margin-top: 8px; border-top: 1px dashed #e9ecef; padding-top: 8px; }
+        .popup-footer { background: #f1f3f5; padding: 12px; text-align: center; border-top: 1px solid #e9ecef; }
+        .popup-close-btn { display: inline-block; background: #004098; color: #fff; padding: 8px 30px; border-radius: 4px; font-size: 0.9rem; font-weight: bold; cursor: pointer; }
+        .popup-close-btn:hover { background: #002d6b; }
 
-    @media (max-width: 600px) {
-      .error-wrapper {
-        margin: 30px auto;
-      }
-      .error-box {
-        padding: 30px 20px;
-      }
-      .error-code {
-        font-size: 2.8rem;
-      }
-      .error-title {
-        font-size: 1.2rem;
-      }
-    }
-  </style>
+        /* 📱 スマホ用表示の最適化 */
+        @media (max-width: 600px) {
+            .header-image-container { height: 250px; }
+            .header-overlay h1 { font-size: 1.6rem; }
+            .header-overlay h1 span { font-size: 2rem; }
+            .global-nav ul { flex-wrap: wrap; }
+            .global-nav li { flex: none; width: 33.33%; }
+            .global-nav a { font-size: 0.85rem; padding: 10px 5px; }
+            h2 { font-size: 1.3rem; }
+            .big-disclaimer-wrapper { top: 10px; right: 10px; }
+            .popup-open-btn { font-size: 0.75rem; padding: 6px 12px; }
+        }
+    </style>
 </head>
 <body>
+<!-- 📸 写真ヘッダーエリア -->
+<div class="header-image-container">
+    <div class="header-overlay">
+        <h1>奈良女子大学附属中等教育学校<br><span>鉄道同好会</span></h1>
+        <h3><span>404エラー</span></h3>
+    </div>
 
-  <main class="error-wrapper">
-    <section class="error-box">
-      <p class="error-code">404</p>
-      <h1 class="error-title">お探しのページが見つかりませんでした</h1>
 
+    <!-- 🔒 免責事項ポップアップ起動システム -->
+    <div class="big-disclaimer-wrapper">
+        <input type="checkbox" id="disclaimer-trigger" class="popup-check">
+        <label for="disclaimer-trigger" class="popup-open-btn">免責事項を確認する / Disclaimers</label>
+        
+        <div class="popup-overlay-bg">
+            <div class="popup-content-window">
+                <div class="popup-header">
+                    <h2>免責事項 / Disclaimers</h2>
+                    <label for="disclaimer-trigger" class="popup-close-x">✕</label>
+                </div>
+                <div class="popup-body">
+                    <div class="popup-section-item">
+                        <h3>情報の正確性について / Accuracy of Information</h3>
+                        <p>当ホームページに掲載されている情報や活動内容は、可能な限り正確を期すよう努めておりますが、その完全性・正確性を保証するものではありません。予告なしに内容の変更や削除を行うことがあります。</p>
+                        <p class="eng-text">While we strive to ensure that the information on this website is as accurate as possible, we do not guarantee its completeness or accuracy. Content may be changed or deleted without prior notice.</p>
+                    </div>
+                    <div class="popup-section-item">
+                        <h3>損害等の責任について / Limitation of Liability</h3>
+                        <p>当ホームページの利用、または掲載された情報によって生じたトラブル・損失・損害について、当同好会および学校側は<strong>一切</strong>の責任を負いかねますのであらかじめご了承ください。</p>
+                        <p class="eng-text">The Railway Club and the school shall not be held liable for any trouble, loss, or damage arising from the use of this website or the information contained herein.</p>
+                    </div>
+                    <div class="popup-section-item">
+                        <h3>外部リンクについて / External Links</h3>
+                        <p>当ホームページからリンクやバナーなどによって他のサイトに移動された場合、その移動先サイトで提供される情報やサービス等について、当同好会および学校側は一切の責任を負いかねます。</p>
+                        <p class="eng-text">We assume no responsibility or liability for any information, services, or content provided on external websites linked from this site.</p>
+                    </div>
+                    <div class="popup-section-item">
+                        <h3>著作権について / Copyright</h3>
+                        <p>当ホームページに掲載されているすべてのコンテンツ（文章、写真、画像、動画等）の著作権は、当同好会または各権利者に帰属します。これらを無断で転載、複製、改変、販売、または直リンクする行為は固く禁じます。</p>
+                        <p class="eng-text">All content on this website, including text, photographs, images, and videos, is protected by copyright owned by the Railway Club or their respective owners. Unauthorized reproduction, duplication, modification, distribution, or hotlinking of any content is strictly prohibited.</p>
+                    </div>
+                </div>
+                <div class="popup-footer">
+                    <label for="disclaimer-trigger" class="popup-close-btn">確認して閉じる / Close</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- 🧭 ナビゲーションメニュー（複数ページ構造用） -->
+    <nav class="global-nav">
+        <ul>
+            <li><a href="/Home_page-nwuss-railway-club/index.html">ホーム</a></li>
+            <li><a href="/Home_page-nwuss-railway-club/about.html">同好会紹介</a></li>
+            <li><a href="/Home_page-nwuss-railway-club/projects.html">活動・プロジェクト</a></li>
+            <li><a href="/Home_page-nwuss-railway-club/blog.html">ブログ</a></li>
+            <li><a href="/Home_page-nwuss-railway-club/links.html">リンク・SNS</a></li>
+        </ul>
+    </nav>
+
+<div class="container">
+    <section>
+        
+        <h1>404エラー <span class="hourglass-rotate">⏳</span></h1>
+        <h2 class="error-title">お探しのページが見つかりませんでした</h2>
       <div class="error-text">
         <p>申し訳ございません。アクセスしようとしたページは削除されたか、URLが変更されているため表示できません。</p>
         <p>お手数ですが、アドレス（URL）が正しく入力されているかご確認いただくか、下記のボタンよりトップページへお戻りください。</p>
@@ -108,11 +270,18 @@
         The page you are looking for might have been removed, had its name changed, or is temporarily unavailable. Please return to our top page.</p>
       </div>
 
+      <div>  
       <a href="/Home_page-nwuss-railway-club/index.html" class="back-home-btn">
-        トップページへ戻る
+        <h4>トップページへ戻る</h4>
       </a>
+      </div>
     </section>
-  </main>
+</div>
+
+
+<footer class="main-footer">
+    <p class="copyright">&copy; 2026<script>const y = new Date().getFullYear(); if (y > 2026) document.write('-' + y);</script> 奈良女子大学附属中等教育学校 鉄道同好会</p>
+</footer>
 
 </body>
 </html>
