@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>難読駅名タイピング｜奈良女子大学附属中等教育学校 鉄道同好会</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="game-box">
+  <!-- 上部タイトルバー -->
+  <div class="game-top-bar">
+    <span>🚃 難読駅名タイピング</span>
+    <div class="top-bar-actions">
+      <label for="disclaimer-popup" class="top-disclaimer-btn">免責事項</label>
+      <a href="../index.html" class="badge-gold">🏠 ホームへ戻る</a>
+    </div>
+  </div>
+
+  <!-- 免責事項ポップアップ本体 -->
+  <input type="checkbox" id="disclaimer-popup" class="popup-check">
+  <div class="popup-overlay-bg">
+    <div class="popup-content-window">
+      <div class="popup-header">
+        <h2>免責事項 / Disclaimers</h2>
+        <label for="disclaimer-popup" class="popup-close-x">✕</label>
+      </div>
+      <div class="popup-body">
+        <div class="popup-section-item">
+          <h3>情報の正確性について / Accuracy of Information</h3>
+          <p>当ホームページに掲載されている情報や活動内容は、可能な限り正確を期すよう努めておりますが、その完全性・正確性を保証するものではありません。予告なしに内容の変更や削除を行うことがあります。</p>
+          <p class="eng-text">While we strive to ensure that the information on this website is as accurate as possible, we do not guarantee its completeness or accuracy. Content may be changed or deleted without prior notice.</p>
+        </div>
+        <div class="popup-section-item">
+          <h3>損害等の責任について / Limitation of Liability</h3>
+          <p>当ホームページの利用、または掲載された情報によって生じたトラブル・損失・損害について、当同好会および学校側は<strong>一切</strong>の責任を負いかねますのであらかじめご了承ください。</p>
+          <p class="eng-text">The Railway Club and the school shall not be held liable for any trouble, loss, or damage arising from the use of this website or the information contained herein.</p>
+        </div>
+        <div class="popup-section-item">
+          <h3>外部リンクについて / External Links</h3>
+          <p>当ホームページからリンクやバナーなどによって他のサイトに移動された場合、<strong>その</strong>移動先サイトで提供される情報やサービス等について、<strong>当同好会および学校側は一切の責任を負いかねます。</strong></p>
+          <p class="eng-text">We assume no responsibility or liability for any information, services, or content provided on external websites linked from this site.</p>
+        </div>
+        <div class="popup-section-item">
+          <h3>著作権について / Copyright</h3>
+          <p>当ホームページに掲載されているすべてのコンテンツ（文章、写真、画像、動画等）の著作権は、当同好会または各権利者に帰属します。これらを無断で転載、複製、改変、販売、または直リンクする行為は固く禁じます。</p>
+          <p class="eng-text">All content on this website, including text, photographs, images, and videos, is protected by copyright owned by the Railway Club or their respective owners. Unauthorized reproduction, duplication, modification, distribution, or hotlinking of any content is strictly prohibited.</p>
+        </div>
+      </div>
+      <div class="popup-footer">
+        <label for="disclaimer-popup" class="popup-close-btn">確認して閉じる / Close</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-body">
+    <!-- スタート画面 -->
+    <div id="start-screen">
+      <div class="welcome-note">
+        実在する難読駅名がランダムで出題されます。<br>
+        <strong>① コース</strong> と <strong>② モード</strong> を選んでスタートしてください！
+      </div>
+
+      <!-- ステップ1：コース選択 -->
+      <div class="setup-section">
+        <div class="setup-label">① 出題コースを選択</div>
+        <div id="course-list" class="course-grid"></div>
+      </div>
+
+      <!-- 選択中コースの最高記録表示 -->
+      <div class="best-record-box" id="best-record-box">
+        <div class="best-title">🏆 このコースの最高記録</div>
+        <div class="best-grid">
+          <div>🔰 ローマ字あり：<strong id="best-normal">記録なし</strong></div>
+          <div>🔥 ローマ字なし：<strong id="best-hard">記録なし</strong></div>
+        </div>
+      </div>
+
+      <!-- ステップ2：モード選択＆スタート -->
+      <div class="setup-section">
+        <div class="setup-label">② モードを選んでスタート！</div>
+        <div class="mode-buttons">
+          <button class="btn" onclick="startGame(false)">
+            🔰 ローマ字あり<br><span class="btn-sub">（タイピング練習向け）</span>
+          </button>
+          <button class="btn btn-hard" onclick="startGame(true)">
+            🔥 ローマ字なし<br><span class="btn-sub">（漢字だけでガチ推理）</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 過去の戦績ボタン -->
+      <div class="history-nav">
+        <button class="hint-btn" onclick="openHistory()">📊 過去の戦績・振り返りを見る</button>
+      </div>
+    </div>
+
+    <!-- プレイ画面 -->
+    <div id="play-screen" class="hidden">
+      <div class="header-info">
+        <span>問題: <strong><span id="q-num">1</span> / <span id="q-total">10</span></strong></span>
+        <span id="course-badge" class="course-tag">全国ランダム</span>
+        <span id="mode-badge" class="mode-tag">🔰 ローマ字あり</span>
+        <span>タイム: <strong><span id="timer">0.0</span> 秒</strong></span>
+        <span>ミス: <strong><span id="miss-count">0</span> 回</strong></span>
+      </div>
+
+      <div class="prefecture-badge" id="prefecture">大阪府</div>
+      <div class="station-kanji" id="station-kanji">放出</div>
+      <div class="station-kana" id="station-kana">？？？</div>
+      <div class="station-note" id="station-note"></div>
+
+      <div class="romaji-display" id="romaji-box">
+        <span class="typed" id="typed-text"></span><span class="untyped" id="untyped-text">hanaten</span>
+      </div>
+
+      <button class="hint-btn" id="hint-btn" onclick="showHint()">💡 読み方を見る（ヒント）</button>
+    </div>
+
+    <!-- リザルト画面 -->
+    <div id="result-screen" class="hidden">
+      <h2 class="result-title">🎉 終点に到着しました！</h2>
+      <div id="new-record-badge" class="new-record-badge hidden">🎉 NEW RECORD! 自己ベスト更新！</div>
+      <div id="result-mode" class="result-mode-label"></div>
+      <div class="result-rank" id="rank-display">S</div>
+      <div class="result-details">
+        <div>クリアタイム：<strong><span id="final-time">0.0</span> 秒</strong></div>
+        <div>ミスタイプ数：<strong><span id="final-miss">0</strong> 回</strong></div>
+        <div>ヒント使用回数：<strong><span id="final-hint">0</strong> 回</strong></div>
+      </div>
+
+      <!-- 今回の出題駅振り返り -->
+      <div class="review-section">
+        <div class="setup-label">📝 今回の出題駅・振り返りリスト</div>
+        <div id="result-review-list" class="review-list"></div>
+      </div>
+
+      <div class="mode-buttons">
+        <button class="btn" onclick="startGame(isHardMode)">同じ設定でもう一度</button>
+        <button class="btn secondary" onclick="backToTitle()">コース選択に戻る</button>
+      </div>
+    </div>
+
+    <!-- 過去の戦績・振り返り画面 -->
+    <div id="history-screen" class="hidden">
+      <h2 class="result-title">📊 過去の戦績・振り返り履歴</h2>
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">
+        直近20件のプレイ記録が自動保存されます。クリックすると出題駅の振り返りが開きます。
+      </p>
+      <div id="history-list" class="history-list"></div>
+      <div class="mode-buttons" style="margin-top: 20px;">
+        <button class="btn secondary" onclick="backToTitle()">タイトルに戻る</button>
+        <button class="hint-btn" onclick="clearHistory()">🗑️ 記録をすべて削除</button>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">&copy; 2026<script>const y = new Date().getFullYear(); if (y > 2026) document.write('-' + y);</script> 奈良女子大学附属中等教育学校 鉄道同好会</div>
+</div>
+<script src="stations-data.js"></script>
+<script src="typing-engine.js"></script>
+</body>
+</html>

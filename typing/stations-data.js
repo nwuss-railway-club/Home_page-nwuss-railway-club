@@ -1,0 +1,171 @@
+// ==========================================
+// 🚃 コース設定
+// ==========================================
+const COURSE_CONFIG = [
+  // ★ 特別コース
+  { id: "all",        group: "special", label: "🗾 全国ランダム", desc: "全国の難読駅名からランダム出題" },
+  { id: "hard",       group: "special", label: "🔥 全国・超難関", desc: "鉄道ファンでも迷う激ムズ駅限定！" },
+  { id: "nara",       group: "special", label: "🦌 奈良県限定",   desc: "地元の難読駅名にチャレンジ！" },
+
+  // ★ 地方別コース（北から南の順）
+  { id: "hokkaido",   group: "region",  label: "❄️ 北海道",       desc: "アイヌ語由来の難読駅など" },
+  { id: "tohoku",     group: "region",  label: "🌾 東北",         desc: "青森・岩手・宮城・秋田・山形・福島" },
+  { id: "kanto",      group: "region",  label: "🗼 関東",         desc: "茨城・栃木・群馬・埼玉・千葉・東京・神奈川" },
+  { id: "chubu",      group: "region",  label: "🗻 中部",         desc: "北陸・甲信越・東海エリア" },
+  { id: "kansai",     group: "region",  label: "🏯 関西",         desc: "滋賀・京都・大阪・兵庫・奈良・和歌山" },
+  { id: "chushikoku", group: "region",  label: "⛩️ 中国・四国",   desc: "山陰・山陽・四国エリア" },
+  { id: "kyushu",     group: "region",  label: "🌋 九州・沖縄",   desc: "九州7県・沖縄エリア" }
+];
+
+
+// ==========================================
+// 🚃 難読駅名データベース（全国130駅収録・すべて現役駅）
+// ==========================================
+const STATIONS_DATA = [
+  // ==================== ❄️ 北海道（16駅） ====================
+  { kanji: "音威子府", kana: "おといねっぷ",   pref: "北海道", area: "hokkaido", level: 3, note: "JR宗谷本線の駅。真っ黒な駅そばが有名" },
+  { kanji: "長万部",   kana: "おしゃまんべ",   pref: "北海道", area: "hokkaido", level: 2, note: "JR函館本線・室蘭本線の駅。かにめしが名物" },
+  { kanji: "倶知安",   kana: "くっちゃん",     pref: "北海道", area: "hokkaido", level: 2, note: "JR函館本線の駅。ニセコ観光の拠点" },
+  { kanji: "妹背牛",   kana: "もせうし",       pref: "北海道", area: "hokkaido", level: 3, note: "JR函館本線の駅" },
+  { kanji: "占冠",     kana: "しむかっぷ",     pref: "北海道", area: "hokkaido", level: 2, note: "JR石勝線の駅" },
+  { kanji: "厚岸",     kana: "あっけし",       pref: "北海道", area: "hokkaido", level: 2, note: "JR根室本線（花咲線）の駅。牡蠣が名産" },
+  { kanji: "母恋",     kana: "ぼこい",         pref: "北海道", area: "hokkaido", level: 2, note: "JR室蘭本線の駅。駅弁『母恋めし』が人気" },
+  { kanji: "銭函",     kana: "ぜにばこ",       pref: "北海道", area: "hokkaido", level: 2, note: "JR函館本線の駅。石狩湾に面した駅" },
+  { kanji: "輪西",     kana: "わにし",         pref: "北海道", area: "hokkaido", level: 2, note: "JR室蘭本線の駅" },
+  { kanji: "咲来",     kana: "さっくる",       pref: "北海道", area: "hokkaido", level: 3, note: "JR宗谷本線の駅。アイヌ語が由来" },
+  { kanji: "納内",     kana: "おさむない",     pref: "北海道", area: "hokkaido", level: 3, note: "JR函館本線の駅" },
+  { kanji: "比布",     kana: "ぴっぷ",         pref: "北海道", area: "hokkaido", level: 2, note: "JR宗谷本線の駅" },
+  { kanji: "美瑛",     kana: "びえい",         pref: "北海道", area: "hokkaido", level: 1, note: "JR富良野線の駅。丘の景色で有名" },
+  { kanji: "茶志内",   kana: "ちゃしない",     pref: "北海道", area: "hokkaido", level: 3, note: "JR函館本線の駅" },
+  { kanji: "止別",     kana: "やむべつ",       pref: "北海道", area: "hokkaido", level: 3, note: "JR釧網本線の駅。駅舎内のラーメン店が有名" },
+  { kanji: "美幌",     kana: "びほろ",         pref: "北海道", area: "hokkaido", level: 2, note: "JR石北本線の駅" },
+
+  // ==================== 🌾 東北（16駅） ====================
+  { kanji: "撫牛子",   kana: "ないじょうし",   pref: "青森県", area: "tohoku", level: 3, note: "JR奥羽本線の駅。東北屈指の難読駅" },
+  { kanji: "大釈迦",   kana: "だいしゃか",     pref: "青森県", area: "tohoku", level: 2, note: "JR奥羽本線の駅" },
+  { kanji: "千曳",     kana: "ちびき",         pref: "青森県", area: "tohoku", level: 2, note: "青い森鉄道線の駅" },
+  { kanji: "陸奥鶴田", kana: "むつつるだ",     pref: "青森県", area: "tohoku", level: 2, note: "JR五能線の駅" },
+  { kanji: "三厩",     kana: "みんまや",       pref: "青森県", area: "tohoku", level: 3, note: "JR津軽線の終着駅。義経伝説が由来" },
+  { kanji: "雫石",     kana: "しずくいし",     pref: "岩手県", area: "tohoku", level: 1, note: "秋田新幹線・田沢湖線の駅" },
+  { kanji: "愛子",     kana: "あやし",         pref: "宮城県", area: "tohoku", level: 2, note: "JR仙山線の駅" },
+  { kanji: "気仙沼",   kana: "けせんぬま",     pref: "宮城県", area: "tohoku", level: 1, note: "JR大船渡線・気仙沼線の駅" },
+  { kanji: "象潟",     kana: "きさかた",       pref: "秋田県", area: "tohoku", level: 2, note: "JR羽越本線の駅" },
+  { kanji: "羽後牛島", kana: "うごうしじま",   pref: "秋田県", area: "tohoku", level: 2, note: "JR羽越本線の駅" },
+  { kanji: "及位",     kana: "のぞき",         pref: "山形県", area: "tohoku", level: 3, note: "JR奥羽本線の駅。修験道の修行が由来" },
+  { kanji: "左沢",     kana: "あてらざわ",     pref: "山形県", area: "tohoku", level: 3, note: "JR左沢線（フルーツライン左沢線）の終着駅" },
+  { kanji: "羽前千歳", kana: "うぜんちとせ",   pref: "山形県", area: "tohoku", level: 2, note: "JR奥羽本線・仙山線の駅" },
+  { kanji: "勿来",     kana: "なこそ",         pref: "福島県", area: "tohoku", level: 2, note: "JR常磐線の駅。勿来関で有名" },
+  { kanji: "安積永盛", kana: "あさかながもり", pref: "福島県", area: "tohoku", level: 3, note: "JR東北本線・水郡線の駅" },
+  { kanji: "磐城石川", kana: "いわきいしかわ", pref: "福島県", area: "tohoku", level: 2, note: "JR水郡線の駅" },
+
+  // ==================== 🗼 関東（18駅） ====================
+  { kanji: "鹿島大野", kana: "かしまおおの",   pref: "茨城県",   area: "kanto", level: 1, note: "鹿島臨海鉄道大洗鹿島線の駅" },
+  { kanji: "神保原",   kana: "じんぼはら",     pref: "埼玉県",   area: "kanto", level: 2, note: "JR高崎線の駅" },
+  { kanji: "越生",     kana: "おごせ",         pref: "埼玉県",   area: "kanto", level: 2, note: "JR八高線・東武越生線の駅" },
+  { kanji: "飯給",     kana: "いたぶ",         pref: "千葉県",   area: "kanto", level: 3, note: "小湊鉄道線の駅。世界一広いトイレで有名" },
+  { kanji: "安食",     kana: "あじき",         pref: "千葉県",   area: "kanto", level: 2, note: "JR成田線の駅" },
+  { kanji: "酒々井",   kana: "しすい",         pref: "千葉県",   area: "kanto", level: 2, note: "JR成田線・京成本線の駅" },
+  { kanji: "八街",     kana: "やちまた",       pref: "千葉県",   area: "kanto", level: 2, note: "JR総武本線の駅。落花生の産地" },
+  { kanji: "御徒町",   kana: "おかちまち",     pref: "東京都",   area: "kanto", level: 1, note: "JR山手線・京浜東北線の駅" },
+  { kanji: "馬喰町",   kana: "ばくろちょう",   pref: "東京都",   area: "kanto", level: 2, note: "JR総武快速線の駅" },
+  { kanji: "舎人",     kana: "とねり",         pref: "東京都",   area: "kanto", level: 2, note: "日暮里・舎人ライナーの駅" },
+  { kanji: "雑司が谷", kana: "ぞうしがや",     pref: "東京都",   area: "kanto", level: 2, note: "東京メトロ副都心線の駅" },
+  { kanji: "糀谷",     kana: "こうじや",       pref: "東京都",   area: "kanto", level: 2, note: "京急空港線の駅" },
+  { kanji: "等々力",   kana: "とどろき",       pref: "東京都",   area: "kanto", level: 2, note: "東急大井町線の駅。等々力渓谷の最寄り" },
+  { kanji: "九品仏",   kana: "くほんぶつ",     pref: "東京都",   area: "kanto", level: 3, note: "東急大井町線の駅。ドアカットで有名" },
+  { kanji: "武蔵五日市",kana:"むさしいつかいち",pref:"東京都",   area: "kanto", level: 2, note: "JR五日市線の終着駅" },
+  { kanji: "弘明寺",   kana: "ぐみょうじ",     pref: "神奈川県", area: "kanto", level: 2, note: "京急本線・横浜市営地下鉄の駅" },
+  { kanji: "追浜",     kana: "おっぱま",       pref: "神奈川県", area: "kanto", level: 2, note: "京急本線の駅" },
+  { kanji: "鹿島田",   kana: "かしまだ",       pref: "神奈川県", area: "kanto", level: 2, note: "JR南武線の駅" },
+
+  // ==================== 🗻 中部（18駅） ====================
+  { kanji: "親不知",   kana: "おやしらず",     pref: "新潟県", area: "chubu", level: 2, note: "えちごトキめき鉄道日本海ひすいラインの駅" },
+  { kanji: "青海",     kana: "おうみ",         pref: "新潟県", area: "chubu", level: 2, note: "えちごトキめき鉄道の駅（東京の青海は『あおみ』）" },
+  { kanji: "直江津",   kana: "なおえつ",       pref: "新潟県", area: "chubu", level: 1, note: "信越本線・日本海ひすいラインのジャンクション" },
+  { kanji: "石動",     kana: "いするぎ",       pref: "富山県", area: "chubu", level: 3, note: "あいの風とやま鉄道線の駅" },
+  { kanji: "生地",     kana: "いくじ",         pref: "富山県", area: "chubu", level: 3, note: "あいの風とやま鉄道線の駅" },
+  { kanji: "羽咋",     kana: "はくい",         pref: "石川県", area: "chubu", level: 2, note: "JR七尾線の駅" },
+  { kanji: "動橋",     kana: "いぶりばし",     pref: "石川県", area: "chubu", level: 3, note: "IRいしかわ鉄道線の駅" },
+  { kanji: "鯖江",     kana: "さばえ",         pref: "福井県", area: "chubu", level: 1, note: "ハピラインふくい線の駅。メガネの街" },
+  { kanji: "気山",     kana: "きやま",         pref: "福井県", area: "chubu", level: 2, note: "JR小浜線の駅" },
+  { kanji: "姨捨",     kana: "おばすて",       pref: "長野県", area: "chubu", level: 2, note: "JR篠ノ井線の駅。日本三大車窓とスイッチバックで有名" },
+  { kanji: "明科",     kana: "あかしな",       pref: "長野県", area: "chubu", level: 2, note: "JR篠ノ井線の駅" },
+  { kanji: "新所原",   kana: "しんじょはら",   pref: "静岡県", area: "chubu", level: 2, note: "JR東海道本線・天竜浜名湖鉄道の駅" },
+  { kanji: "用宗",     kana: "もちむね",       pref: "静岡県", area: "chubu", level: 3, note: "JR東海道本線の駅。しらす漁で有名" },
+  { kanji: "御器所",   kana: "ごきそ",         pref: "愛知県", area: "chubu", level: 2, note: "名古屋市営地下鉄鶴舞線・桜通線の駅" },
+  { kanji: "八事",     kana: "やごと",         pref: "愛知県", area: "chubu", level: 2, note: "名古屋市営地下鉄鶴舞線・名城線の駅" },
+  { kanji: "男川",     kana: "おとがわ",       pref: "愛知県", area: "chubu", level: 2, note: "名鉄名古屋本線の駅" },
+  { kanji: "美濃赤坂", kana: "みのあかさか",   pref: "岐阜県", area: "chubu", level: 2, note: "JR東海道本線支線（美濃赤坂線）の終着駅" },
+  { kanji: "飛騨古川", kana: "ひだふるかわ",   pref: "岐阜県", area: "chubu", level: 1, note: "JR高山本線の駅" },
+
+  // ==================== 🏯 関西（30駅・うち🦌奈良県15駅） ====================
+  // --- 🦌 奈良県（15駅） ---
+  { kanji: "京終",     kana: "きょうばて",     pref: "奈良県", area: "kansai", level: 2, note: "JR万葉まほろば線の駅。平城京の南端が由来" },
+  { kanji: "帯解",     kana: "おびとけ",       pref: "奈良県", area: "kansai", level: 2, note: "JR万葉まほろば線の駅。安産祈願の帯解寺が由来" },
+  { kanji: "櫟本",     kana: "いちのもと",     pref: "奈良県", area: "kansai", level: 3, note: "JR万葉まほろば線の駅" },
+  { kanji: "畝傍",     kana: "うねび",         pref: "奈良県", area: "kansai", level: 2, note: "JR万葉まほろば線の駅。貴賓室が残る駅舎で有名" },
+  { kanji: "香久山",   kana: "かぐやま",       pref: "奈良県", area: "kansai", level: 2, note: "JR万葉まほろば線の駅。大和三山の一つ" },
+  { kanji: "巻向",     kana: "まきむく",       pref: "奈良県", area: "kansai", level: 2, note: "JR万葉まほろば線の駅。纏向遺跡の最寄り" },
+  { kanji: "掖上",     kana: "わきがみ",       pref: "奈良県", area: "kansai", level: 3, note: "JR和歌山線の駅" },
+  { kanji: "五位堂",   kana: "ごいどう",       pref: "奈良県", area: "kansai", level: 1, note: "近鉄大阪線の駅。近くに五位堂検修車庫がある" },
+  { kanji: "耳成",     kana: "みみなし",       pref: "奈良県", area: "kansai", level: 2, note: "近鉄大阪線の駅。大和三山・耳成山の最寄り" },
+  { kanji: "尼ヶ辻",   kana: "あまがつじ",     pref: "奈良県", area: "kansai", level: 2, note: "近鉄橿原線の駅" },
+  { kanji: "平端",     kana: "ひらはた",       pref: "奈良県", area: "kansai", level: 2, note: "近鉄橿原線・天理線の分岐駅" },
+  { kanji: "菖蒲池",   kana: "あやめいけ",     pref: "奈良県", area: "kansai", level: 2, note: "近鉄奈良線の駅" },
+  { kanji: "箸尾",     kana: "はしお",         pref: "奈良県", area: "kansai", level: 2, note: "近鉄田原本線の駅" },
+  { kanji: "尺土",     kana: "しゃくど",       pref: "奈良県", area: "kansai", level: 2, note: "近鉄南大阪線・御所線の分岐駅" },
+  { kanji: "忍海",     kana: "おしみ",         pref: "奈良県", area: "kansai", level: 3, note: "近鉄御所線の駅" },
+
+  // --- 滋賀・京都・大阪・兵庫・和歌山（15駅） ---
+  { kanji: "膳所",     kana: "ぜぜ",           pref: "滋賀県",   area: "kansai", level: 2, note: "JR琵琶湖線・京阪石山坂本線の駅" },
+  { kanji: "安曇川",   kana: "あどがわ",       pref: "滋賀県",   area: "kansai", level: 2, note: "JR湖西線の駅" },
+  { kanji: "安栖里",   kana: "あせり",         pref: "京都府",   area: "kansai", level: 3, note: "JR山陰本線の駅" },
+  { kanji: "帷子ノ辻", kana: "かたびらのつじ", pref: "京都府",   area: "kansai", level: 3, note: "嵐電（京福電気鉄道）の駅" },
+  { kanji: "太秦",     kana: "うずまさ",       pref: "京都府",   area: "kansai", level: 2, note: "JR山陰本線・嵐電の駅" },
+  { kanji: "放出",     kana: "はなてん",       pref: "大阪府",   area: "kansai", level: 2, note: "JR片町線（学研都市線）・おおさか東線の駅" },
+  { kanji: "私市",     kana: "きさいち",       pref: "大阪府",   area: "kansai", level: 3, note: "京阪交野線の終着駅" },
+  { kanji: "喜連瓜破", kana: "きれうりわり",   pref: "大阪府",   area: "kansai", level: 2, note: "Osaka Metro谷町線の駅" },
+  { kanji: "百舌鳥",   kana: "もず",           pref: "大阪府",   area: "kansai", level: 2, note: "JR阪和線の駅。仁徳天皇陵古墳の最寄り" },
+  { kanji: "十三",     kana: "じゅうそう",     pref: "大阪府",   area: "kansai", level: 1, note: "阪急電鉄の主要ジャンクション駅" },
+  { kanji: "御幣島",   kana: "みてじま",       pref: "大阪府",   area: "kansai", level: 3, note: "JR東西線の駅" },
+  { kanji: "道場",     kana: "どうじょう",     pref: "兵庫県",   area: "kansai", level: 2, note: "JR福知山線（JR宝塚線）の駅" },
+  { kanji: "朝霧",     kana: "あさぎり",       pref: "兵庫県",   area: "kansai", level: 1, note: "JR神戸線の駅。明石海峡大橋が目の前" },
+  { kanji: "学文路",   kana: "かむろ",         pref: "和歌山県", area: "kansai", level: 3, note: "南海高野線の駅。入場券が受験のお守りとして人気" },
+  { kanji: "周参見",   kana: "すさみ",         pref: "和歌山県", area: "kansai", level: 3, note: "JRきのくに線（紀勢本線）の駅" },
+
+  // ==================== ⛩️ 中国・四国（16駅） ====================
+  { kanji: "宍道",     kana: "しんじ",         pref: "島根県", area: "chushikoku", level: 2, note: "JR山陰本線・木次線の駅。宍道湖の近く" },
+  { kanji: "揖屋",     kana: "いや",           pref: "島根県", area: "chushikoku", level: 3, note: "JR山陰本線の駅" },
+  { kanji: "総社",     kana: "そうじゃ",       pref: "岡山県", area: "chushikoku", level: 2, note: "JR伯備線・吉備線・井原鉄道の駅" },
+  { kanji: "足守",     kana: "あしもり",       pref: "岡山県", area: "chushikoku", level: 2, note: "JR吉備線（桃太郎線）の駅" },
+  { kanji: "美袋",     kana: "みなぎ",         pref: "岡山県", area: "chushikoku", level: 3, note: "JR伯備線の駅。登録有形文化財の木造駅舎がある" },
+  { kanji: "玖波",     kana: "くば",           pref: "広島県", area: "chushikoku", level: 2, note: "JR山陽本線の駅" },
+  { kanji: "特牛",     kana: "こっとい",       pref: "山口県", area: "chushikoku", level: 3, note: "JR山陰本線の駅。日本屈指の難読駅" },
+  { kanji: "厚狭",     kana: "あさ",           pref: "山口県", area: "chushikoku", level: 2, note: "山陽新幹線・山陽本線・美祢線の駅" },
+  { kanji: "由宇",     kana: "ゆう",           pref: "山口県", area: "chushikoku", level: 2, note: "JR山陽本線の駅" },
+  { kanji: "大歩危",   kana: "おおぼけ",       pref: "徳島県", area: "chushikoku", level: 2, note: "JR土讃線の駅。景勝地・大歩危峡の最寄り" },
+  { kanji: "小歩危",   kana: "こぼけ",         pref: "徳島県", area: "chushikoku", level: 2, note: "JR土讃線の駅" },
+  { kanji: "府中",     kana: "こう",           pref: "徳島県", area: "chushikoku", level: 3, note: "JR徳島線の駅（東京・広島の府中は『ふちゅう』）" },
+  { kanji: "詫間",     kana: "たくま",         pref: "香川県", area: "chushikoku", level: 2, note: "JR予讃線の駅" },
+  { kanji: "讃岐塩屋", kana: "さぬきしおや",   pref: "香川県", area: "chushikoku", level: 2, note: "JR予讃線の駅" },
+  { kanji: "半家",     kana: "はげ",           pref: "高知県", area: "chushikoku", level: 3, note: "JR予土線の駅。平家の落人伝説が由来" },
+  { kanji: "後免",     kana: "ごめん",         pref: "高知県", area: "chushikoku", level: 2, note: "JR土讃線・土佐くろしお鉄道ごめん・なはり線の駅" },
+
+  // ==================== 🌋 九州・沖縄（16駅） ====================
+  { kanji: "酒殿",     kana: "さかど",         pref: "福岡県",   area: "kyushu", level: 2, note: "JR香椎線の駅" },
+  { kanji: "雑餉隈",   kana: "ざっしょのくま", pref: "福岡県",   area: "kyushu", level: 3, note: "西鉄天神大牟田線の駅" },
+  { kanji: "吉塚",     kana: "よしづか",       pref: "福岡県",   area: "kyushu", level: 1, note: "JR鹿児島本線・篠栗線（福北ゆたか線）の駅" },
+  { kanji: "二日市",   kana: "ふつかいち",     pref: "福岡県",   area: "kyushu", level: 1, note: "JR鹿児島本線の駅" },
+  { kanji: "厳木",     kana: "きゅうらぎ",     pref: "佐賀県",   area: "kyushu", level: 3, note: "JR唐津線の駅" },
+  { kanji: "神埼",     kana: "かんざき",       pref: "佐賀県",   area: "kyushu", level: 2, note: "JR長崎本線の駅。吉野ヶ里遺跡の最寄り" },
+  { kanji: "諫早",     kana: "いさはや",       pref: "長崎県",   area: "kyushu", level: 1, note: "西九州新幹線・長崎本線・島原鉄道の駅" },
+  { kanji: "現川",     kana: "うつつがわ",     pref: "長崎県",   area: "kyushu", level: 3, note: "JR長崎本線の駅" },
+  { kanji: "人吉",     kana: "ひとよし",       pref: "熊本県",   area: "kyushu", level: 1, note: "JR肥薩線・くま川鉄道の駅" },
+  { kanji: "日向沓掛", kana: "ひゅうがくつかけ",pref:"宮崎県",   area: "kyushu", level: 2, note: "JR日豊本線の駅" },
+  { kanji: "清武",     kana: "きよたけ",       pref: "宮崎県",   area: "kyushu", level: 1, note: "JR日豊本線の駅" },
+  { kanji: "喜入",     kana: "きいれ",         pref: "鹿児島県", area: "kyushu", level: 2, note: "JR指宿枕崎線の駅" },
+  { kanji: "頴娃",     kana: "えい",           pref: "鹿児島県", area: "kyushu", level: 3, note: "JR指宿枕崎線の駅。日本屈指の難読駅" },
+  { kanji: "帖佐",     kana: "ちょうさ",       pref: "鹿児島県", area: "kyushu", level: 2, note: "JR日豊本線の駅" },
+  { kanji: "美栄橋",   kana: "みえばし",       pref: "沖縄県",   area: "kyushu", level: 1, note: "沖縄都市モノレール（ゆいレール）の駅" },
+  { kanji: "安里",     kana: "あさと",         pref: "沖縄県",   area: "kyushu", level: 2, note: "沖縄都市モノレール（ゆいレール）の駅" }
+];
