@@ -113,11 +113,17 @@
 <div class="blog-recent-container">
     <h3>🗒 最近の記事（最新5件）</h3>
     <ul class="blog-recent-list">
-        <li><a href="#post-20261212"><span class="recent-date">2026/12/12</span>「難読駅名タイピング」＆「漢字4択クイズ」を公開しました！</a></li>
-        <li><a href="#post-20261207"><span class="recent-date">2026/12/07</span>奈良の難読駅名クイズ！</a></li>
-        <li><a href="#post-20261201"><span class="recent-date">2026/12/01</span>最近の活動について</a></li>
-        <li><a href="#post-20261012"><span class="recent-date">2026/10/12</span> 学園祭の総括</a></li>
-        <li><a href="#post-20261001"><span class="recent-date">2026/10/01</span> 同好会が崩壊寸前です</a></li>
+        <!-- ▼ 1/1 0:00 になったら表示される項目 -->
+         <li id="newyear-nav-item" style="display: none;">
+            <a href="#post-20270101">2027/01/01 新年あけましておめでとうございます！新モードを追加しました！</a>
+        </li>
+        <!-- 既存の最新5件 -->
+         <li><a href="#post-20261212">2026/12/12 「難読駅名タイピング」＆「漢字4択クイズ」を公開しました！</a></li>
+         <li><a href="#post-20261207">2026/12/07 奈良の難読駅名クイズ！</a></li>
+         <li><a href="#post-20261201">2026/12/01 最近の活動について</a></li>
+         <li><a href="#post-20261012">2026/10/12 学園祭の総括</a></li>
+         <!-- ▼ 1/1 0:00 になったら自動で隠れる（6件目になるため） -->
+          <li id="oldest-nav-item"><a href="#post-20261001">2026/10/01 同好会が崩壊寸前です</a></li>
         <!-- 記事が増えたらここに最新のものを5件まで並べます -->
     </ul>
     <!-- 5件以上前の過去記事を見られるリンク -->
@@ -128,86 +134,141 @@
         <p class="blog-lead">X（旧Twitter）では書き切れない、日々の詳しい活動の様子や製作記を、写真付きでのんびりお届けします！</p>
         <p>X（旧Twitter）も合わせてご覧ください。</p>
         
-
         <!-- ここからブログを追加していく。入れたい写真もアップロードしてください‼‼📄 記事のまとまり（新しい記事を上に足していきます） -->
-<article class="blog-post" id="post-20261212">
-    <div class="post-header">
-        <span class="post-date">2026年12月12日</span>
-        <span class="post-category">識別H</span>
-        <h3 class="post-title">「難読駅名タイピング」＆「漢字4択クイズ」を公開しました！</h3>
+         <!-- ▼ 2027年1月1日 0:00 まで非表示になる新春記事 -->>
+<article id="post-20270101" class="blog-post" style="display: none;">
+  <div class="post-header">
+    <span class="post-date">2027年1月1日</span>
+    <span class="post-category">お知らせ</span>
+    <span class="post-category" style="background: #b76e00;">識別H</span>
+    <h3 class="post-title">新モード「新春サバイバル」＆「60秒タイムアタック」を追加しました！</h3>
+  </div>
+
+  <div class="post-content">
+    <p>新年あけましておめでとうございます！識別Hです。</p>
+    <p>旧年中は当同好会のホームページや難読駅名ゲームでたくさん遊んでいただき、本当にありがとうございました！本年も奈良女子大学附属中等教育学校 鉄道同好会をよろしくお願いいたします。</p>
+    <p>さて、2027年のお正月特別企画として、公開中の<strong>「難読駅名タイピング」</strong>と<strong>「難読駅名 漢字4択クイズ」</strong>の両方に、新しく2つの特別コースを追加しました！</p>
+
+    <!-- モード紹介①：サバイバル -->
+    <div style="background: #f8f9fa; border: 1px solid #cbd5e1; border-left: 5px solid #e63946; border-radius: 6px; padding: 18px 20px; margin: 22px 0;">
+      <h4 style="color: #e63946; font-size: 1.15rem; margin-bottom: 8px;">🎍 1. 新春サバイバル（1/1 午前0時〜 公開中！）</h4>
+      <p style="margin-bottom: 10px;">これまでの「全10問」の枠を超え、収録されている<strong>全130駅</strong>に連続で挑戦するエンドレスモードです！最初は読みやすい駅からスタートし、正解を重ねるごとに超難関駅が立ちはだかります。</p>
+      <p style="margin-bottom: 0; font-size: 0.95rem; color: #555;">※<strong>1回でもミス（タイピング版はヒント使用も）するとその場で記録ストップ！</strong>「日本一周達成」を目指して挑戦してみてください。</p>
     </div>
-    <div class="post-content">
-        <p>こんにちは！識別Hです。</p>
-        <p>前回の「奈良の難読駅名クイズ」に続き、新しく<strong>「難読駅名タイピング」</strong>と<strong>「難読駅名 漢字4択クイズ」</strong>を公開しました！</p>
-        <p>北海道から沖縄まで、全国の実在する現役の難読駅名を<strong>全130駅</strong>収録しています。</p>
-        
-        <ul>
-            <li><strong>⌨️ 難読駅名タイピング：</strong>ローマ字表示ありの初心者向けモードと、漢字と都道府県名だけで読みを推理する上級者向けモードの2種類から選べます（※PCキーボード入力推奨）。</li>
-            <li><strong>🀄 難読駅名 漢字4択クイズ：</strong>駅の「読み方（ひらがな）」から正しい「漢字表記」を4択で選ぶクイズです。パッと見では本物と見分けがつかない紛らわしいダミー漢字が並んでいるので、スマホやタブレットからでも手軽に本格推理が楽しめます！（※12/14(月) 午前9時より順次解放）</li>
-        </ul>
 
-        <p>どちらも自己ベスト（スコア・タイム）や過去の戦績が自動で記録されます。年末にかけて各地方のコースや「全国ランダム」「超難関」が順次解放されていきますので、ぜひ最高ランクの「SS」を目指して挑戦してみてください！</p>
+    <!-- モード紹介②：タイムアタック -->
+    <div style="background: #f8f9fa; border: 1px solid #cbd5e1; border-left: 5px solid #004098; border-radius: 6px; padding: 18px 20px; margin: 22px 0;">
+      <h4 style="color: #004098; font-size: 1.15rem; margin-bottom: 8px;">⏱ 2. 60秒タイムアタック（1/2 午前0時〜 解放！）</h4>
+      <p style="margin-bottom: 0;">制限時間<strong>60秒</strong>の間に、何駅クリアできるかを競うスピード勝負のモードです！お正月のちょっとした空き時間にサクッと何度も挑戦できるので、ご家族やお友達とスコアを競い合って盛り上がってみてください！</p>
+    </div>
 
-        <!-- 📅 コース公開日程（タイピングと4択で別々のスクロール枠） -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 18px 0;">
-            
-            <!-- ⌨️ タイピングのスケジュール -->
-            <div style="border: 1px solid #cbd5e1; border-radius: 8px; background: #f8f9fa; padding: 10px;">
-                <p style="font-weight: bold; color: #004098; margin: 0 0 8px 0; font-size: 0.92rem;">⌨️ タイピング 解放スケジュール</p>
-                <div style="max-height: 155px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 6px; background: #fff; font-size: 0.84rem;">
-                    <ul style="list-style: none; margin: 0; padding: 0;">
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🦌 奈良県限定：12/12(日) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">❄️ 北海道：12/13(日) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🌾 東北：12/15(火) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🗼 関東：12/17(木) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🗻 中部：12/19(土) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🏯 関西：12/20(日) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">⛩️ 中国・四国：12/22(火) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🌋 九州・沖縄：12/24(木) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🗾 全国ランダム：12/25(金) 午前9時</li>
-                        <li style="padding: 6px 10px;">🔥 全国・超難関：12/31(木) 午前9時</li>
-                    </ul>
-                </div>
-            </div>
+    <!-- 解放スケジュール（既存CSSの .project-roles を活用） -->
+    <div class="project-roles">
+      <h3>🎍 新春追加コース 解放スケジュール（タイピング・4択クイズ共通）</h3>
+      <ul>
+        <li><strong>🎍 新春サバイバル：</strong> 1/1(土) 午前0時 解放</li>
+        <li><strong>⏱ 60秒タイムアタック：</strong> 1/2(土) 午前0時 解放</li>
+      </ul>
+    </div>
 
-            <!-- 🀄 漢字4択クイズのスケジュール -->
-            <div style="border: 1px solid #cbd5e1; border-radius: 8px; background: #f8f9fa; padding: 10px;">
-                <p style="font-weight: bold; color: #198754; margin: 0 0 8px 0; font-size: 0.92rem;">🀄 漢字4択クイズ 解放スケジュール</p>
-                <div style="max-height: 155px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 6px; background: #fff; font-size: 0.84rem;">
-                    <ul style="list-style: none; margin: 0; padding: 0;">
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🦌 奈良県限定：12/14(月) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">❄️ 北海道：12/16(水) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🌾 東北：12/18(金) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🗼 関東：12/21(月) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🗻 中部：12/23(水) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🏯 関西：12/26(土) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">⛩️ 中国・四国：12/27(日) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🌋 九州・沖縄：12/28(月) 午前9時</li>
-                        <li style="padding: 6px 10px; border-bottom: 1px solid #eee;">🗾 全国ランダム：12/29(火) 午前9時</li>
-                        <li style="padding: 6px 10px;">🔥 全国・超難関：12/30(水) 午前9時</li>
-                    </ul>
-                </div>
-            </div>
+    <div class="welcome-box" style="margin-bottom: 20px;">
+      <p style="margin-bottom: 0; font-size: 0.95rem;">💡 どちらの新モードも自己ベストや履歴が自動保存されます。</p>
+    </div>
 
-        </div>
-
-        <p style="font-size: 0.9rem; color: #555;">
-            ※「難読駅名タイピング」はパソコンのキーボード入力専用です。スマートフォンやタブレットからは「難読駅名 漢字4択クイズ」をお楽しみください。<br>
-            ※プレイ記録やスコアはご利用のブラウザ内のみに保存され、当同好会へ送信・共有されることはありませんので安心して遊んでいただけます。
-        </p>
-
+    <!-- プレイボタン（既存CSSの .btn を活用） -->
         <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 25px;">
             <a href="typing/typing.html" class="btn">⌨️ 難読駅名タイピングで遊ぶ ▶</a>
             <a href="typing/quiz.html" class="btn" style="background: #198754;">🀄 漢字4択クイズで遊ぶ ▶</a>
         </div>
+  </div>
+</article>
+<!-- ▲ ここまで -->
+
+<article class="blog-post" id="post-20261212">
+  <div class="post-header">
+    <span class="post-date">2026年12月12日</span>
+    <span class="post-category">お知らせ</span>
+    <span class="post-category" style="background: #b76e00;">識別H</span>
+    <h3 class="post-title">「難読駅名タイピング」＆「漢字4択クイズ」を公開しました！</h3>
+  </div>
+
+  <div class="post-content">
+    <p>こんにちは！識別Hです。</p>
+    <p>前回の「奈良の難読駅名クイズ」に続き、新しく<strong>「難読駅名タイピング」</strong>と<strong>「難読駅名 漢字4択クイズ」</strong>の2つのゲームを公開しました！</p>
+    <p>北海道から沖縄まで、全国の実在する現役の難読駅名を<strong>全130駅</strong>収録しています。</p>
+
+    <!-- ゲーム紹介①：タイピング -->
+    <div style="background: #f8f9fa; border: 1px solid #cbd5e1; border-left: 5px solid #004098; border-radius: 6px; padding: 18px 20px; margin: 20px 0;">
+      <h4 style="color: #004098; font-size: 1.15rem; margin-bottom: 8px;">⌨ 難読駅名タイピング（※PCキーボード入力推奨）</h4>
+      <p style="margin-bottom: 0;">ローマ字表示ありの初心者向けモードと、漢字と都道府県名だけで読みを推理する上級者向けモードの2種類から選べます。</p>
     </div>
+
+    <!-- ゲーム紹介②：漢字4択クイズ -->
+    <div style="background: #f8f9fa; border: 1px solid #cbd5e1; border-left: 5px solid #e63946; border-radius: 6px; padding: 18px 20px; margin: 20px 0;">
+      <h4 style="color: #e63946; font-size: 1.15rem; margin-bottom: 8px;">🀄 難読駅名 漢字4択クイズ（※12/14(月) 午前9時〜順次解放）</h4>
+      <p style="margin-bottom: 0;">駅の「読み方（ひらがな）」から正しい「漢字表記」を4択で選ぶクイズです。パッと見では本物と見分けがつかない紛らわしいダミー漢字が並んでいるので、スマホやタブレットからでも手軽に本格推理が楽しめます！</p>
+    </div>
+
+    <p>どちらも自己ベスト（スコア・タイム）や過去の戦績が自動で記録されます。年末にかけて各地方のコースや「全国ランダム」「超難関」が順次解放されていきますので、ぜひ最高ランクの「SS」を目指して挑戦してみてください！</p>
+
+    <!-- 解放スケジュール（2カラムグリッドで縦長になるのを防ぐ） -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 25px 0;">
+      
+      <!-- 左：タイピング -->
+      <div class="project-roles" style="margin: 0;">
+        <h4 style="color: #b76e00; font-size: 1.05rem; margin-bottom: 10px; border-bottom: 1px dashed #e6c200; padding-bottom: 6px;">⌨ タイピング 解放スケジュール</h4>
+        <ul style="font-size: 0.92rem; line-height: 1.7;">
+          <li>🦌 奈良県限定：12/12(日) 午前9時</li>
+          <li>❄ 北海道：12/13(日) 午前9時</li>
+          <li>🌾 東北：12/15(火) 午前9時</li>
+          <li>🗼 関東：12/17(木) 午前9時</li>
+          <li>🗻 中部：12/19(土) 午前9時</li>
+          <li>🏯 関西：12/20(日) 午前9時</li>
+          <li>⛩ 中国・四国：12/22(火) 午前9時</li>
+          <li>🌋 九州・沖縄：12/24(木) 午前9時</li>
+          <li>🗾 全国ランダム：12/25(金) 午前9時</li>
+          <li>🔥 全国・超難関：12/31(木) 午前9時</li>
+        </ul>
+      </div>
+
+      <!-- 右：漢字4択クイズ -->
+      <div class="project-roles" style="margin: 0;">
+        <h4 style="color: #b76e00; font-size: 1.05rem; margin-bottom: 10px; border-bottom: 1px dashed #e6c200; padding-bottom: 6px;">🀄 漢字4択クイズ 解放スケジュール</h4>
+        <ul style="font-size: 0.92rem; line-height: 1.7;">
+          <li>🦌 奈良県限定：12/14(月) 午前9時</li>
+          <li>❄ 北海道：12/16(水) 午前9時</li>
+          <li>🌾 東北：12/18(金) 午前9時</li>
+          <li>🗼 関東：12/21(月) 午前9時</li>
+          <li>🗻 中部：12/23(水) 午前9時</li>
+          <li>🏯 関西：12/26(土) 午前9時</li>
+          <li>⛩ 中国・四国：12/27(日) 午前9時</li>
+          <li>🌋 九州・沖縄：12/28(月) 午前9時</li>
+          <li>🗾 全国ランダム：12/29(火) 午前9時</li>
+          <li>🔥 全国・超難関：12/30(水) 午前9時</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 注意事項ボックス（既存CSSの .welcome-box を活用） -->
+    <div class="welcome-box" style="margin-bottom: 20px; font-size: 0.92rem;">
+      <p style="margin-bottom: 8px;">※「難読駅名タイピング」はパソコンのキーボード入力専用です。スマートフォンやタブレットからは「難読駅名 漢字4択クイズ」をお楽しみください。</p>
+      <p style="margin-bottom: 0;">※プレイ記録やスコアはご利用のブラウザ内のみに保存され、当同好会へ送信・共有されることはありませんので安心して遊んでいただけます。</p>
+    </div>
+
+    <!-- プレイボタン -->
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 25px;">
+            <a href="typing/typing.html" class="btn">⌨️ 難読駅名タイピングで遊ぶ ▶</a>
+            <a href="typing/quiz.html" class="btn" style="background: #198754;">🀄 漢字4択クイズで遊ぶ ▶</a>
+        </div>
+  </div>
 </article>
 
         
         <article class="blog-post" id="post-20261207">
             <header class="post-header">
                 <span class="post-date">2026年12月07日</span>
-                <span class="post-category">識別:H</span>
+                <span class="post-category" style="background: #b76e00;">識別H</span>
                 <h3 class="post-title">奈良の難読駅名クイズ！</h3>
             </header>
 
@@ -642,7 +703,7 @@
         <article class="blog-post"id="post-20260924">
             <header class="post-header">
                 <span class="post-date">2026年9月24日</span>
-                <span class="post-category">お知らせ</span><span class="post-category">識別H</span>
+                <span class="post-category">お知らせ</span><span class="post-category" style="background: #b76e00;">識別H</span>
                 <h3 class="post-title">ついに鉄道同好会のホームページが開設されました！</h3>
             </header>
             
@@ -720,5 +781,18 @@ scrollTopBtn.addEventListener("click", function() {
     });
 });
 </script>
+<script>
+  // 2027年1月1日 0:00 (日本時間) 以降になったら新春記事と目次リンクを表示する
+  if (Date.now() >= new Date("2026-01-01T00:00:00+09:00").getTime()) {
+    const newPost = document.getElementById("post-20270101");
+    const newNav = document.getElementById("newyear-nav-item");
+    const oldNav = document.getElementById("oldest-nav-item");
+
+    if (newPost) newPost.style.display = "";
+    if (newNav) newNav.style.display = "";
+    if (oldNav) oldNav.style.display = "none";
+  }
+</script>
+
 </body>
 </html>
