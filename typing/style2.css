@@ -475,15 +475,17 @@ body {
 
 /* 過去の戦績画面 */
 .history-list {
-  max-height: 360px;
+  max-height: 420px;
   overflow-y: auto;
   text-align: left;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding-right: 4px;
 }
 
 .history-card {
+  flex-shrink: 0;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   background: #fff;
@@ -492,12 +494,14 @@ body {
 
 .history-header {
   padding: 12px 14px;
+  min-height: 48px;
   background: #f8f9fa;
   display: flex;
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
   font-size: 0.9rem;
+  line-height: 1.4;
 }
 
 .history-header:hover {

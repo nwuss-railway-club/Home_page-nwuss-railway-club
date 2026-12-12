@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>難読駅名 漢字4択クイズ｜奈良女子大学附属中等教育学校 鉄道同好会</title>
+  <link rel="stylesheet" href="style2.css">
+  <style>
+    /* 4択クイズ用の追加スタイル */
+    .quiz-kana-main {
+      font-size: 2.6rem;
+      font-weight: bold;
+      color: #004098;
+      margin: 10px 0 20px;
+      letter-spacing: 0.08em;
+    }
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .choice-btn {
+      background: #f8f9fa;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px 12px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #222;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: #004098;
+      background: #e8f1f5;
+    }
+    .choice-btn.correct {
+      background: #d1e7dd !important;
+      border-color: #198754 !important;
+      color: #0f5132 !important;
+    }
+    .choice-btn.wrong {
+      background: #f8d7da !important;
+      border-color: #dc3545 !important;
+      color: #842029 !important;
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .feedback-area {
+      min-height: 3.2em;
+      margin-bottom: 14px;
+      font-weight: bold;
+    }
+    @media (max-width: 600px) {
+      .choices-grid { grid-template-columns: 1fr; }
+      .quiz-kana-main { font-size: 2rem; }
+      .choice-btn { font-size: 1.3rem; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ⚖️ 免責事項ポップアップ（typing.html と共通仕様） -->
+  <input type="checkbox" id="disclaimer-toggle" class="popup-check">
+  <div class="popup-overlay-bg">
+    <div class="popup-content-window">
+      <div class="popup-header">
+        <h2>免責事項 / Disclaimers</h2>
+        <label for="disclaimer-toggle" class="popup-close-x">✕</label>
+      </div>
+      <div class="popup-body">
+        <div class="popup-section-item">
+          <h3>情報の正確性について / Accuracy of Information</h3>
+          <p>当ホームページに掲載されている情報や活動内容は、可能な限り正確を期すよう努めておりますが、その完全性・正確性を保証するものではありません。予告なしに内容の変更や削除を行うことがあります。</p>
+          <p class="eng-text">While we strive to ensure that the information on this website is as accurate as possible, we do not guarantee its completeness or accuracy. Content may be changed or deleted without prior notice.</p>
+        </div>
+        <div class="popup-section-item">
+          <h3>損害等の責任について / Limitation of Liability</h3>
+          <p>当ホームページの利用、または掲載された情報によって生じたトラブル・損失・損害について、当同好会および学校側は<strong>一切</strong>の責任を負いかねますのであらかじめご了承ください。</p>
+          <p class="eng-text">The Railway Club and the school shall not be held liable for any trouble, loss, or damage arising from the use of this website or the information contained herein.</p>
+        </div>
+        <div class="popup-section-item">
+          <h3>外部リンクについて / External Links</h3>
+          <p>当ホームページからリンクやバナーなどによって他のサイトに移動された場合、<strong>その</strong>移動先サイトで提供される情報やサービス等について、<strong>当同好会および学校側は一切の責任を負いかねます。</strong></p>
+          <p class="eng-text">We assume no responsibility or liability for any information, services, or content provided on external websites linked from this site.</p>
+        </div>
+        <div class="popup-section-item">
+          <h3>著作権について / Copyright</h3>
+          <p>当ホームページに掲載されているすべてのコンテンツ（文章、写真、画像、動画等）の著作権は、当同好会または各権利者に帰属します。これらを無断で転載、複製、改変、販売、または直リンクする行為は固く禁じます。</p>
+          <p class="eng-text">All content on this website, including text, photographs, images, and videos, is protected by copyright owned by the Railway Club or their respective owners. Unauthorized reproduction, duplication, modification, distribution, or hotlinking of any content is strictly prohibited.</p>
+        </div>
+      </div>
+      <div class="popup-footer">
+        <label for="disclaimer-toggle" class="popup-close-btn">確認して閉じる / Close</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-box">
+    <div class="game-top-bar">
+      <span>🚃 難読駅名 漢字4択クイズ</span>
+      <div class="top-bar-actions">
+        <label for="disclaimer-toggle" class="top-disclaimer-btn">免責事項</label>
+        <a href="../index.html" class="badge-gold">🏠 ホームへ戻る</a>
+      </div>
+    </div>
+
+    <div class="game-body">
+      <!-- ① スタート画面 -->
+      <div id="start-screen">
+        <div class="welcome-note">
+          実在する難読駅名の<strong>「読み方（ひらがな）」</strong>から、正しい<strong>「漢字表記」</strong>を4択で選んでください！<br>
+          <small>※正解数と回答スピードでスコア（pt）が決まります。</small>
+        </div>
+
+        <div class="setup-section">
+          <div class="setup-label">① 出題コースを選択</div>
+          <div id="course-list"></div>
+        </div>
+
+        <div class="best-record-box">
+          <div class="best-title">🏆 このコースの最高記録</div>
+          <div class="best-grid">
+            <div>最高スコア： <strong id="best-quiz">記録なし</strong></div>
+          </div>
+        </div>
+
+        <div class="setup-section">
+          <button class="btn" onclick="startQuiz()">▶ クイズスタート（全10問）</button>
+        </div>
+
+        <div class="history-nav">
+          <button class="hint-btn" onclick="openHistory()">📊 過去の戦績・振り返りを見る</button>
+        </div>
+      </div>
+
+      <!-- ② プレイ画面 -->
+      <div id="play-screen" class="hidden">
+        <div class="header-info">
+          <span>問題: <strong id="q-num">1</strong> / <strong id="q-total">10</strong></span>
+          <span class="course-tag" id="course-badge">コース名</span>
+          <span>タイム: <strong id="timer">0.0</strong> 秒</span>
+          <span>正解: <strong id="correct-count">0</strong> 問</span>
+        </div>
+
+        <div class="prefecture-badge" id="prefecture">都道府県</div>
+        <div class="quiz-kana-main" id="station-kana">よみかた</div>
+
+        <div class="choices-grid" id="choices-container"></div>
+
+        <div class="feedback-area">
+          <div id="judge-text" style="font-size: 1.1rem;"></div>
+          <div class="station-note" id="station-note" style="height: auto; margin-top: 4px;"></div>
+        </div>
+
+        <div class="play-actions">
+          <button class="quit-btn" onclick="confirmQuit()">🚪 コース選択に戻る</button>
+        </div>
+      </div>
+
+      <!-- ③ リザルト画面 -->
+      <div id="result-screen" class="hidden">
+        <h2 class="result-title">🎉 終点に到着しました！</h2>
+        <div id="new-record-badge" class="new-record-badge hidden">🎉 NEW RECORD! 自己ベスト更新！</div>
+        <div class="result-mode-label" id="result-mode"></div>
+
+        <div class="score-hero-box">
+          <div class="score-pt"><span id="final-score">0</span> <small>pt</small></div>
+          <div class="score-rank" id="rank-display">称号</div>
+        </div>
+
+        <div class="result-details">
+          <div>正解数： <strong id="final-correct">0</strong> / 10 問</div>
+          <div>タイム： <strong id="final-time">0.0</strong> 秒</div>
+          <div>正答率： <strong id="final-rate">0</strong> %</div>
+        </div>
+
+        <div class="review-section">
+          <div class="setup-label">📝 今回の出題駅・振り返りリスト</div>
+          <div class="review-list" id="result-review-list"></div>
+        </div>
+
+        <div class="mode-buttons">
+          <button class="btn btn-share" onclick="shareResult()">📤 結果をシェア</button>
+          <button class="btn btn-copy" onclick="copyResultText()">📋 コピー</button>
+          <button class="btn" onclick="startQuiz()">同じコースでもう一度</button>
+          <button class="btn secondary" onclick="backToTitle()">コース選択に戻る</button>
+        </div>
+      </div>
+
+      <!-- ④ 過去の戦績画面 -->
+      <div id="history-screen" class="hidden">
+        <h2 class="result-title">📊 過去の戦績・振り返り履歴</h2>
+        <p style="font-size: 0.85rem; color: #666; margin-bottom: 14px;">
+          直近20件のプレイ記録が自動保存されます。クリックすると出題駅の振り返りが開きます。
+        </p>
+        <div class="history-list" id="history-list"></div>
+        <div class="mode-buttons" style="margin-top: 18px;">
+          <button class="btn" onclick="backToTitle()">タイトルに戻る</button>
+          <button class="btn secondary" onclick="clearHistory()">🗑 記録をすべて削除</button>
+        </div>
+      </div>
+    </div>
+
+        <div class="container">
+            <p class="copyright">&copy; 2026<script>const y = new Date().getFullYear(); if (y > 2026) document.write('-' + y);</script> 奈良女子大学附属中等教育学校 鉄道同好会</p>
+        </div>
+  </div>
+  <!-- 📤 SNS・各種アプリ共有メニュー -->
+  <div id="share-modal" class="popup-overlay-bg" style="visibility: hidden; opacity: 0;" onclick="if(event.target===this) closeShareModal()">
+    <div class="popup-content-window" style="max-width: 440px; transform: none;">
+      <div class="popup-header">
+        <h2>📤 結果をシェアする</h2>
+        <span class="popup-close-x" onclick="closeShareModal()">✕</span>
+      </div>
+      <div class="popup-body" style="text-align: center;">
+        <p style="font-size: 0.88rem; color: #555; margin-bottom: 12px;">共有先のアプリや方法を選んでください</p>
+        <textarea id="share-preview-text" readonly style="width: 100%; height: 115px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; background: #f8f9fa; resize: none; margin-bottom: 14px; font-family: inherit;"></textarea>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <button class="btn btn-x" onclick="shareToX()">𝕏 (Twitter)</button>
+          <button class="btn" style="background: #06c755;" onclick="shareToLine()">💬 LINE</button>
+          <button class="btn secondary" onclick="shareToMail()">✉️ メール</button>
+          <button class="btn btn-share" onclick="copyResultText(); closeShareModal();">📋 コピー</button>
+        </div>
+      </div>
+      <div class="popup-footer">
+        <button class="popup-close-btn" style="border: none;" onclick="closeShareModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="stations-data.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>

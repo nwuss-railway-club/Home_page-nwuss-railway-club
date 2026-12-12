@@ -543,24 +543,56 @@ async function shareResult() {
   const text = buildShareText();
   const isWebProtocol = window.location.protocol === "http:" || window.location.protocol === "https:";
 
+  // スマホなど OS標準の共有シート（AirDrop / Instagram / Discord / LINE等）が使える場合
   if (navigator.share && isWebProtocol) {
     try {
-      await navigator.share({
-        text: text
-      });
+      await navigator.share({ text: text });
       return;
     } catch (err) {
       if (err.name === "AbortError") return;
     }
   }
 
-  copyResultText();
+  // PCや非対応ブラウザでは各種SNS選択モーダルを開く
+  openShareModal(text);
+}
+
+function openShareModal(text) {
+  document.getElementById('share-preview-text').value = text;
+  const modal = document.getElementById('share-modal');
+  modal.style.visibility = 'visible';
+  modal.style.opacity = '1';
+}
+
+function closeShareModal() {
+  const modal = document.getElementById('share-modal');
+  modal.style.visibility = 'hidden';
+  modal.style.opacity = '0';
+}
+
+function shareToX() {
+  const text = buildShareText();
+  const url = "https://x.com" + "/intent/tweet?text=" + encodeURIComponent(text);
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function shareToLine() {
+  const text = buildShareText();
+  const url = "https://line.me" + "/R/msg/text/?" + encodeURIComponent(text);
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function shareToMail() {
+  const text = buildShareText();
+  const subject = encodeURIComponent("🚃 難読駅名 漢字4択クイズの結果");
+  const body = encodeURIComponent(text);
+  window.location.href = `mailto:?subject=${subject}&body=${body}`;
 }
 
 function copyResultText() {
   const text = buildShareText();
   navigator.clipboard.writeText(text).then(() => {
-    alert("結果とサイトのURLをクリップボードにコピーしました！\nLINEやSNSなどに貼り付けてシェアできます。");
+    alert("結果とサイトのURLをクリップボードにコピーしました！\nDiscordやInstagramなどお好きなSNSに貼り付けてシェアできます。");
   }).catch(() => {
     prompt("以下のテキストをコピーしてシェアしてください：", text);
   });
