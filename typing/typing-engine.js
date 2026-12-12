@@ -539,7 +539,7 @@ function shareOnX() {
     "#難読駅名タイピング　" + pageUrl
   ].join("\n");
 
-  const shareUrl = "https://x.com" + "intent/post?text=" + encodeURIComponent(text);
+  const shareUrl = "https://x.com" + "/intent/post?text=" + encodeURIComponent(text);
 
   const a = document.createElement("a");
   a.href = shareUrl;
