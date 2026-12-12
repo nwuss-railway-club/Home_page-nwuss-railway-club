@@ -522,8 +522,7 @@ function confirmQuit() {
 }
 
 initCourseButtons();
-
-function shareOnX() {
+function buildShareText() {
   const modeText = document.getElementById('result-mode').innerText;
   const score = document.getElementById('final-score').innerText;
   const rank = document.getElementById('rank-display').innerText;
@@ -531,21 +530,56 @@ function shareOnX() {
   const miss = document.getElementById('final-miss').innerText;
   const pageUrl = window.location.href;
 
-  const text = [
+  return [
     "🚃 難読駅名タイピングをプレイ！",
     modeText,
     "スコア: " + score + "pt / ランク: " + rank,
     "タイム: " + time + "秒（ミス: " + miss + "回）",
     "#難読駅名タイピング　" + pageUrl
   ].join("\n");
+}
 
-  const shareUrl = "https://x.com" + "/intent/post?text=" + encodeURIComponent(text);
+async function shareResult() {
+  const modeText = document.getElementById('result-mode').innerText;
+  const score = document.getElementById('final-score').innerText;
+  const rank = document.getElementById('rank-display').innerText;
+  const time = document.getElementById('final-time').innerText;
+  const miss = document.getElementById('final-miss').innerText;
+  const pageUrl = window.location.href;
 
-  const a = document.createElement("a");
-  a.href = shareUrl;
-  a.target = "_blank";
-  a.rel = "noopener noreferrer";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  const shareBody = [
+    "🚃 難読駅名タイピングをプレイ！",
+    modeText,
+    "スコア: " + score + "pt / ランク: " + rank,
+    "タイム: " + time + "秒（ミス: " + miss + "回）",
+    "#難読駅名タイピング　"
+  ].join("\n");
+
+  // http または https で公開されている場合のみOSの共有メニューを使用（file:// でのクラッシュ防止）
+  const isWebProtocol = window.location.protocol === "http:" || window.location.protocol === "https:";
+
+  if (navigator.share && isWebProtocol) {
+    try {
+      await navigator.share({
+        title: "難読駅名タイピング｜奈良女子大学附属中等教育学校 鉄道同好会",
+        text: shareBody,
+        url: pageUrl
+      });
+      return;
+    } catch (err) {
+      if (err.name === "AbortError") return;
+    }
+  }
+
+  // ローカル環境（file://）や非対応ブラウザの場合は自動でコピー
+  copyResultText();
+}
+
+function copyResultText() {
+  const text = buildShareText();
+  navigator.clipboard.writeText(text).then(() => {
+    alert("結果とサイトのURLをクリップボードにコピーしました！\nLINEやSNSなどに貼り付けてシェアできます。");
+  }).catch(() => {
+    prompt("以下のテキストをコピーしてシェアしてください：", text);
+  });
 }
