@@ -522,3 +522,30 @@ function confirmQuit() {
 }
 
 initCourseButtons();
+
+function shareOnX() {
+  const modeText = document.getElementById('result-mode').innerText;
+  const score = document.getElementById('final-score').innerText;
+  const rank = document.getElementById('rank-display').innerText;
+  const time = document.getElementById('final-time').innerText;
+  const miss = document.getElementById('final-miss').innerText;
+  const pageUrl = window.location.href;
+
+  const text = [
+    "🚃 難読駅名タイピングをプレイ！",
+    modeText,
+    "スコア: " + score + "pt / ランク: " + rank,
+    "タイム: " + time + "秒（ミス: " + miss + "回）",
+    "#難読駅名タイピング　" + pageUrl
+  ].join("\n");
+
+  const shareUrl = "https://x.com" + "intent/post?text=" + encodeURIComponent(text);
+
+  const a = document.createElement("a");
+  a.href = shareUrl;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}

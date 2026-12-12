@@ -797,3 +797,12 @@ body {
   font-weight: bold;
   color: #004098;
 }
+/* X（旧Twitter）シェアボタン */
+.btn-x {
+  background: #0f1419;
+  color: #fff;
+}
+
+.btn-x:hover {
+  background: #272c30;
+}
