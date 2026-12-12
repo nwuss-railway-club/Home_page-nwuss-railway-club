@@ -1,0 +1,246 @@
+/* ==========================================
+   🃏 難読駅名 神経衰弱 専用スタイル（硬券きっぷ＆3Dフリップ版）
+   ========================================== */
+.note-banner {
+  background: #fdfaf0;
+  border: 1px solid #e6c200;
+  color: #b76e00;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+  perspective: 1000px; /* 3D回転の奥行き */
+}
+
+/* カード本体（共通ベース） */
+.memory-card {
+  position: relative;
+  aspect-ratio: 16 / 11; /* 実際の鉄道きっぷ（A型・B型硬券）に近い横長比率 */
+  border-radius: 6px;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 14px;
+  font-family: inherit;
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s, background 0.25s;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+/* ==========================================
+   🎫 裏面（まだめくっていない状態）
+   ========================================== */
+.memory-card:not(.flipped):not(.matched) {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.04),
+      rgba(255, 255, 255, 0.04) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    linear-gradient(135deg, #004098 0%, #002868 100%);
+  border: 2px solid #002255;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 215, 0, 0.45), /* 内側のゴールド二重枠 */
+    0 4px 8px rgba(0, 40, 104, 0.18);
+  color: #ffd700;
+  font-size: 1.55rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.memory-card:hover:not(.flipped):not(.matched) {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    inset 0 0 0 3px #ffd700,
+    0 6px 14px rgba(0, 40, 104, 0.28);
+}
+
+/* ==========================================
+   🎟 表面（めくった状態：硬券きっぷ風デザイン）
+   ========================================== */
+.memory-card.flipped {
+  transform: rotateY(360deg);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* 左右の「改札ハサミ（パンチ穴）」の切り欠き再現 */
+.memory-card.flipped::before,
+.memory-card.flipped::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background-color: #fff; /* 背景（.game-boxの白）と同化させて切り欠きに見せる */
+  border-radius: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.memory-card.flipped::before {
+  left: -7px;
+  border-right: 2px solid currentColor;
+}
+
+.memory-card.flipped::after {
+  right: -7px;
+  border-left: 2px solid currentColor;
+}
+
+/* 表面①：漢字カード（白地 × 同好会ブルー枠 × 上下ライン） */
+.memory-card.flipped.type-kanji {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8fb 100%);
+  border: 2px solid #004098;
+  color: #004098;
+}
+
+.memory-card.flipped.type-kanji span:last-child {
+  color: #1e293b;
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  border-top: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 2px 6px;
+  width: 90%;
+}
+
+/* 表面②：読み仮名カード（淡いクリーム地 × ゴールド枠） */
+.memory-card.flipped.type-kana {
+  background: linear-gradient(180deg, #fffdf7 0%, #fdf5dc 100%);
+  border: 2px solid #d4a017;
+  color: #d4a017;
+}
+
+.memory-card.flipped.type-kana span:last-child {
+  color: #8a5300;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  border-top: 1px dashed #e6c200;
+  border-bottom: 1px dashed #e6c200;
+  padding: 3px 4px;
+  width: 92%;
+}
+
+/* カード上部の「漢字」「読み」スタンプ風ラベル */
+.card-type-tag {
+  font-size: 0.62rem;
+  padding: 1px 8px;
+  border-radius: 3px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+
+.type-kanji .card-type-tag {
+  background: #004098;
+  color: #fff;
+}
+
+.type-kana .card-type-tag {
+  background: #b76e00;
+  color: #fff;
+}
+
+/* ==========================================
+   ✅ ペア成立状態（改札済みのグリーンきっぷ）
+   ========================================== */
+.memory-card.matched {
+  background: linear-gradient(180deg, #e6f4ea 0%, #d1e7dd 100%) !important;
+  border: 2px solid #198754 !important;
+  color: #198754 !important;
+  cursor: default;
+  box-shadow: none;
+  transform: scale(0.97);
+}
+
+.memory-card.matched span:last-child {
+  color: #0f5132 !important;
+  border-color: #a3cfbb !important;
+}
+
+.memory-card.matched .card-type-tag {
+  background: #198754 !important;
+  color: #fff !important;
+}
+
+/* 📱 スマホ表示の微調整 */
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .memory-card {
+    aspect-ratio: 4 / 3;
+    padding: 6px 8px;
+  }
+  .memory-card.flipped.type-kanji span:last-child {
+    font-size: 1.15rem;
+  }
+  .memory-card.flipped.type-kana span:last-child {
+    font-size: 0.88rem;
+  }
+}
+/* ==========================================
+   📏 長い駅名の自動フォント縮小対応
+   ========================================== */
+.memory-card.flipped .card-text {
+  line-height: 1.25;
+  word-break: break-all;
+}
+
+/* 漢字：中くらい（4〜5文字：陸奥鶴田、安積永盛など） */
+.memory-card.flipped.type-kanji .card-text.len-mid {
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+/* 漢字：超長い（6文字以上：雲雀丘花屋敷など） */
+.memory-card.flipped.type-kanji .card-text.len-long {
+  font-size: 0.9rem;
+  letter-spacing: 0;
+}
+
+/* 読み：中くらい（6〜8文字：おといねっぷ、かたびらのつじなど） */
+.memory-card.flipped.type-kana .card-text.len-mid {
+  font-size: 0.88rem;
+  letter-spacing: 0;
+}
+
+/* 読み：超長い（9文字以上：ひばりがおかはなやしき、えちぜんはなんどうなど） */
+.memory-card.flipped.type-kana .card-text.len-long {
+  font-size: 0.72rem;
+  letter-spacing: -0.02em;
+}
+
+/* スマホ画面（600px以下）でのさらに細かい縮小 */
+@media (max-width: 600px) {
+  .memory-card.flipped.type-kanji .card-text.len-mid {
+    font-size: 0.95rem;
+  }
+  .memory-card.flipped.type-kanji .card-text.len-long {
+    font-size: 0.78rem;
+  }
+  .memory-card.flipped.type-kana .card-text.len-mid {
+    font-size: 0.76rem;
+  }
+  .memory-card.flipped.type-kana .card-text.len-long {
+    font-size: 0.64rem;
+  }
+}
