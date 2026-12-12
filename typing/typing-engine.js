@@ -540,30 +540,13 @@ function buildShareText() {
 }
 
 async function shareResult() {
-  const modeText = document.getElementById('result-mode').innerText;
-  const score = document.getElementById('final-score').innerText;
-  const rank = document.getElementById('rank-display').innerText;
-  const time = document.getElementById('final-time').innerText;
-  const miss = document.getElementById('final-miss').innerText;
-  const pageUrl = window.location.href;
-
-  const shareBody = [
-    "🚃 難読駅名タイピングをプレイ！",
-    modeText,
-    "スコア: " + score + "pt / ランク: " + rank,
-    "タイム: " + time + "秒（ミス: " + miss + "回）",
-    "#難読駅名タイピング　"
-  ].join("\n");
-
-  // http または https で公開されている場合のみOSの共有メニューを使用（file:// でのクラッシュ防止）
+  const text = buildShareText();
   const isWebProtocol = window.location.protocol === "http:" || window.location.protocol === "https:";
 
   if (navigator.share && isWebProtocol) {
     try {
       await navigator.share({
-        title: "難読駅名タイピング｜奈良女子大学附属中等教育学校 鉄道同好会",
-        text: shareBody,
-        url: pageUrl
+        text: text
       });
       return;
     } catch (err) {
@@ -571,7 +554,6 @@ async function shareResult() {
     }
   }
 
-  // ローカル環境（file://）や非対応ブラウザの場合は自動でコピー
   copyResultText();
 }
 
