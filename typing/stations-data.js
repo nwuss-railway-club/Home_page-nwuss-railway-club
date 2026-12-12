@@ -3,18 +3,18 @@
 // ==========================================
 const COURSE_CONFIG = [
   // ★ 特別コース
-  { id: "nara",       group: "special", unlockDate: "2026-12-12T00:00:00+09:00", label: "🦌 奈良県限定",   desc: "地元の難読駅名にチャレンジ！" },
-  { id: "all",        group: "special", unlockDate: "2026-12-25T00:00:00+09:00", label: "🗾 全国ランダム", desc: "全国の難読駅名からランダム出題" },
-  { id: "hard",       group: "special", unlockDate: "2026-12-31T00:00:00+09:00", label: "🔥 全国・超難関", desc: "鉄道ファンでも迷う激ムズ駅限定！" },
+  { id: "nara",       group: "special", unlockDate: "2026-12-12T09:00:00+09:00", label: "🦌 奈良県限定",   desc: "地元の難読駅名にチャレンジ！" },
+  { id: "all",        group: "special", unlockDate: "2026-12-25T09:00:00+09:00", label: "🗾 全国ランダム", desc: "全国の難読駅名からランダム出題" },
+  { id: "hard",       group: "special", unlockDate: "2026-12-31T09:00:00+09:00", label: "🔥 全国・超難関", desc: "鉄道ファンでも迷う激ムズ駅限定！" },
 
   // ★ 地方別コース（北から南の順）
-  { id: "hokkaido",   group: "region",  unlockDate: "2026-12-13T00:00:00+09:00", label: "❄️ 北海道",       desc: "アイヌ語由来の難読駅など" },
-  { id: "tohoku",     group: "region",  unlockDate: "2026-12-15T00:00:00+09:00", label: "🌾 東北",         desc: "青森・岩手・宮城・秋田・山形・福島" },
-  { id: "kanto",      group: "region",  unlockDate: "2026-12-17T00:00:00+09:00", label: "🗼 関東",         desc: "茨城・栃木・群馬・埼玉・千葉・東京・神奈川" },
-  { id: "chubu",      group: "region",  unlockDate: "2026-12-19T00:00:00+09:00", label: "🗻 中部",         desc: "北陸・甲信越・東海エリア" },
-  { id: "kansai",     group: "region",  unlockDate: "2026-12-20T00:00:00+09:00", label: "🏯 関西",         desc: "滋賀・京都・大阪・兵庫・奈良・和歌山" },
-  { id: "chushikoku", group: "region",  unlockDate: "2026-12-22T00:00:00+09:00", label: "⛩️ 中国・四国",   desc: "山陰・山陽・四国エリア" },
-  { id: "kyushu",     group: "region",  unlockDate: "2026-12-24T00:00:00+09:00", label: "🌋 九州・沖縄",   desc: "九州7県・沖縄エリア" }
+  { id: "hokkaido",   group: "region",  unlockDate: "2026-12-13T09:00:00+09:00", label: "❄️ 北海道",       desc: "アイヌ語由来の難読駅など" },
+  { id: "tohoku",     group: "region",  unlockDate: "2026-12-15T09:00:00+09:00", label: "🌾 東北",         desc: "青森・岩手・宮城・秋田・山形・福島" },
+  { id: "kanto",      group: "region",  unlockDate: "2026-12-17T09:00:00+09:00", label: "🗼 関東",         desc: "茨城・栃木・群馬・埼玉・千葉・東京・神奈川" },
+  { id: "chubu",      group: "region",  unlockDate: "2026-12-19T09:00:00+09:00", label: "🗻 中部",         desc: "北陸・甲信越・東海エリア" },
+  { id: "kansai",     group: "region",  unlockDate: "2026-12-20T09:00:00+09:00", label: "🏯 関西",         desc: "滋賀・京都・大阪・兵庫・奈良・和歌山" },
+  { id: "chushikoku", group: "region",  unlockDate: "2026-12-22T09:00:00+09:00", label: "⛩️ 中国・四国",   desc: "山陰・山陽・四国エリア" },
+  { id: "kyushu",     group: "region",  unlockDate: "2026-12-24T09:00:00+09:00", label: "🌋 九州・沖縄",   desc: "九州7県・沖縄エリア" }
 ];
 
 // ==========================================
