@@ -2,7 +2,17 @@
 // 🔥 1/6限定解放：4択駅名ラッシュ（60秒コンボ＆漢字トラップ＆「ん」地雷版）
 // ==========================================
 
-const IS_UNLOCKED_JAN6 = Date.now() >= new Date("2027-01-06T00:00:00+09:00").getTime();
+const NOW_TIME = Date.now();
+const IS_DATE_JAN6  = NOW_TIME >= new Date("2026-01-06T00:00:00+09:00").getTime();
+const IS_DATE_JAN12 = NOW_TIME >= new Date("2026-01-12T00:00:00+09:00").getTime();
+
+function checkChoice4Unlocked() {
+  if (!IS_DATE_JAN6) return false; // 1/6より前は完全ロック
+  if (IS_DATE_JAN12) return true; // 1/12以降は全員無条件で解放
+  const data = typeof getShiritoriStorage === "function" ? getShiritoriStorage() : { bestRally: 0, wins: 0 };
+  return (data.wins >= 1) || (data.bestRally >= 10);
+}
+
 
 // 1. スタイル定義（ロック表示・4択グリッド・コンボ演出・漢字トラップカード）
 const rushChoiceStyle = document.createElement("style");
@@ -72,33 +82,50 @@ rushChoiceStyle.textContent = `
 `;
 document.head.appendChild(rushChoiceStyle);
 
-// 2. モード選択欄にボタンを追加（1/6より前は未開放ロック表示）
+// 2. モード選択欄にボタンを追加＆状態更新
 const levelGrid = document.getElementById("cpu-level-options");
+let rushChoiceBtn = null;
+
 if (levelGrid) {
-  const rushChoiceBtn = document.createElement("button");
+  rushChoiceBtn = document.createElement("button");
   rushChoiceBtn.type = "button";
   rushChoiceBtn.dataset.level = "choice4";
-
-  if (IS_UNLOCKED_JAN6) {
-    rushChoiceBtn.className = "course-card special-card";
-    rushChoiceBtn.onclick = () => selectCpuLevel("choice4");
-    rushChoiceBtn.innerHTML = `
-      <strong style="color: #198754;">🔥 4択駅名ラッシュ（初心者OK！）</strong>
-      <span>60秒コンボ！漢字トラップ＆「ん」地雷に注意</span>
-    `;
-  } else {
-    rushChoiceBtn.className = "course-card locked-card";
-    rushChoiceBtn.disabled = true;
-    rushChoiceBtn.innerHTML = `
-      <strong style="color: #64748b;">🔒 4択駅名ラッシュ（未開放）</strong>
-      <span>2027年1月6日(水) 午前0時 解放予定</span>
-    `;
-  }
   levelGrid.appendChild(rushChoiceBtn);
 }
 
-// 3. 1月6日 0:00 以降のみ進化版ゲームロジックを有効化
-if (IS_UNLOCKED_JAN6) {
+function updateChoice4ButtonState() {
+  if (!rushChoiceBtn) return;
+  if (checkChoice4Unlocked()) {
+    rushChoiceBtn.disabled = false;
+    rushChoiceBtn.className = "course-card special-card" + (cpuLevel === "choice4" ? " active" : "");
+    rushChoiceBtn.onclick = () => selectCpuLevel("choice4");
+    rushChoiceBtn.innerHTML = `
+      <strong style="color: #198754;">🔥 4択駅名ラッシュ（解放済！）</strong>
+      <span>60秒コンボ！漢字トラップ＆「ん」地雷に注意</span>
+    `;
+  } else {
+    rushChoiceBtn.disabled = true;
+    rushChoiceBtn.className = "course-card locked-card";
+    rushChoiceBtn.onclick = null;
+    const reasonText = !IS_DATE_JAN6
+      ? "2027年1月6日(水) 午前0時 解放予定"
+      : "条件：AIに1勝 or 10駅連続（1/12に全員解放）";
+    rushChoiceBtn.innerHTML = `
+      <strong style="color: #64748b;">🔒 4択駅名ラッシュ（未開放）</strong>
+      <span>${reasonText}</span>
+    `;
+  }
+}
+
+updateChoice4ButtonState();
+const _origUpdateBest = updateShiritoriBestDisplay;
+updateShiritoriBestDisplay = function() {
+  _origUpdateBest();
+  updateChoice4ButtonState();
+};
+
+// 3. 進化版ゲームロジック
+if (IS_DATE_JAN6) {
   let currentCombo = 0;
   let maxCombo = 0;
 

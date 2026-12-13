@@ -16,6 +16,7 @@ if (IS_LOCKED_BEFORE_JAN5) {
   }
 }
 
+
 // ★ 五十音（あ〜わ）現役駅辞書（AI車掌の返答＆漢字表示用）
 const EXTRA_STATIONS = [
   // 【あ】7駅
