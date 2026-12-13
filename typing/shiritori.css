@@ -1,0 +1,123 @@
+/* ==========================================
+   🚃 駅名しりとりバトル 専用スタイル
+   ========================================== */
+.battle-log-box {
+  background: #1e293b;
+  border: 3px solid #334155;
+  border-radius: 8px;
+  padding: 12px;
+  height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.log-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  animation: fadeInRow 0.2s ease;
+}
+
+@keyframes fadeInRow {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.log-row.cpu {
+  background: rgba(255, 215, 0, 0.12);
+  border-left: 4px solid #ffd700;
+  color: #f8fafc;
+}
+
+.log-row.player {
+  background: rgba(56, 189, 248, 0.15);
+  border-left: 4px solid #38bdf8;
+  color: #f8fafc;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.log-sender {
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.log-row.cpu .log-sender {
+  background: #ffd700;
+  color: #1e293b;
+}
+
+.log-row.player .log-sender {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.log-station-name {
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+.log-kanji-sub {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.next-char-box {
+  background: #e8f1f5;
+  border: 2px solid #004098;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 12px;
+}
+
+.target-char-highlight {
+  display: inline-block;
+  background: #004098;
+  color: #ffd700;
+  font-size: 1.4rem;
+  padding: 2px 12px;
+  border-radius: 6px;
+  margin: 0 4px;
+}
+
+.shiritori-input-area {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.shiritori-input-area input {
+  flex: 1;
+  max-width: 340px;
+  padding: 10px 14px;
+  font-size: 1.1rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.shiritori-input-area input:focus {
+  outline: none;
+  border-color: #004098;
+}
+
+.error-msg {
+  color: #e63946;
+  font-size: 0.85rem;
+  font-weight: bold;
+  min-height: 1.4em;
+  margin-top: 6px;
+}
