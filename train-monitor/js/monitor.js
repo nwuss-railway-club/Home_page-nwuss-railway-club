@@ -209,3 +209,46 @@ function renderMonitor() {
 }
 
 subscribeState(renderMonitor);
+// Firebase Authentication ログイン制御
+(function setupMonitorAuth() {
+  const loginScreen = document.getElementById("monitor-login-screen");
+  const emailInput = document.getElementById("login-email");
+  const passInput = document.getElementById("login-password");
+  const submitBtn = document.getElementById("login-submit-btn");
+  const errorMsg = document.getElementById("login-error-msg");
+
+  if (!loginScreen || !firebase.auth) return;
+
+  firebase.auth().onAuthStateChanged((user) => {
+    if (user) {
+      loginScreen.style.display = "none";
+    } else {
+      loginScreen.style.display = "flex";
+    }
+  });
+
+  async function handleLogin() {
+    errorMsg.style.display = "none";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "確認中...";
+
+    try {
+      await firebase.auth().signInWithEmailAndPassword(
+        emailInput.value.trim(),
+        passInput.value
+      );
+      passInput.value = "";
+    } catch (err) {
+      errorMsg.textContent = "メールアドレスまたはパスワードが違います";
+      errorMsg.style.display = "block";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "ログイン";
+    }
+  }
+
+  submitBtn.addEventListener("click", handleLogin);
+  passInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleLogin();
+  });
+})();
