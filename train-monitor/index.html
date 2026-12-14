@@ -7,6 +7,16 @@
   <link rel="stylesheet" href="css/monitor.css">
 </head>
 <body>
+  <!-- Firebaseログイン画面 -->
+  <div id="monitor-login-screen" style="position:fixed; inset:0; background:#1a1a1a; color:#fff; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+    <h2 style="margin-bottom:8px;">🔒 部員専用 モニター画面</h2>
+    <p style="font-size:0.85rem; color:#ccc; margin-bottom:18px;">メールアドレスとパスワードを入力してログインしてください</p>
+    <input type="email" id="login-email" placeholder="メールアドレス" style="padding:12px; font-size:1rem; border-radius:6px; border:none; width:260px; margin-bottom:10px;">
+    <input type="password" id="login-password" placeholder="パスワード" style="padding:12px; font-size:1rem; border-radius:6px; border:none; width:260px; margin-bottom:14px;">
+    <button type="button" id="login-submit-btn" style="padding:11px 32px; font-size:1rem; font-weight:bold; background:#b84a27; color:#fff; border:none; border-radius:6px; cursor:pointer;">ログイン</button>
+    <p id="login-error-msg" style="color:#ff6b6b; font-size:0.85rem; margin-top:12px; display:none;"></p>
+  </div>
+
   <header>
     <div class="header-title">走行中の列車</div>
     <div class="header-accent"></div>
@@ -23,6 +33,7 @@
   </footer>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="js/trains-data.js"></script>
   <script src="js/storage.js"></script>
