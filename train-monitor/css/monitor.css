@@ -1,0 +1,234 @@
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ヘッダー（イラレ案のオレンジ＋右上の白抜きデザイン） */
+header {
+  height: 60px;
+  background-color: #b84a27;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 24px;
+  border-bottom: 4px solid #222;
+  transition: background-color 0.6s ease;
+}
+
+.header-title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+}
+
+/* 6分割グリッド */
+.grid-container {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4px;
+  background-color: #222;
+}
+
+.track-box {
+  background-color: #d9d9d9;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* 上段：車両エリア（最大5編成横並び） */
+.trains-area {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  padding: 0;
+  gap: 2px;
+}
+
+.train-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  transition: flex 0.5s cubic-bezier(0.22, 1, 0.36, 1), padding 0.5s ease;
+}
+
+/* 写真の上の暗めフィルター */
+.train-unit.has-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 1;
+}
+
+/* 文字を手前に出して白文字＋黒影にする＋拡大縮小アニメーション */
+.train-text-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  transform: scale(var(--track-scale, 1));
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.train-unit.has-bg .train-company,
+.train-unit.has-bg .train-name {
+  color: #fff;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9), 0 0 2px #000;
+}
+
+.train-company {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #333;
+}
+.train-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.name-chunk {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 編成数に応じた自動サイズ調整（最大5編成対応） */
+.trains-area[data-count="2"] .train-name { font-size: 1.25rem; }
+.trains-area[data-count="3"] .train-name { font-size: 1.05rem; }
+.trains-area[data-count="4"] .train-name { font-size: 0.85rem; }
+.trains-area[data-count="5"] .train-name { font-size: 0.75rem; }
+.trains-area[data-count="4"] .train-company,
+.trains-area[data-count="5"] .train-company { font-size: 0.75rem; }
+
+.no-train-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-size: 1.3rem;
+  color: #666;
+  font-weight: bold;
+  transform: scale(var(--track-scale, 1));
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 下段：番線番号＋電光掲示板風スクロール */
+.info-bar {
+  height: 44px;
+  background-color: #111;
+  display: flex;
+  align-items: center;
+}
+
+.track-num {
+  width: 44px;
+  height: 100%;
+  background-color: #222;
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid #444;
+  flex-shrink: 0;
+}
+
+.marquee-wrap {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-text {
+  display: inline-block;
+  padding-left: 100%;
+  color: #4cd964;
+  font-size: 1.3rem;
+  font-weight: bold;
+  animation: scroll-left 18s linear infinite;
+}
+
+@keyframes scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* 最下部：注意書きスクロール */
+footer {
+  height: 42px;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  border-top: 2px solid #444;
+}
+
+footer .marquee-text {
+  color: #ffcc00;
+  font-size: 1.15rem;
+  animation-duration: 25s;
+}
+/* 車両入れ替え時のアニメーション（下からスライドイン＋フェードイン） */
+@keyframes train-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 連続併結時に左から順番に少しズレて表示されるディレイ設定 */
+.animate-change .train-unit {
+  animation: train-slide-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-change .train-unit:nth-child(1) { animation-delay: 0.00s; }
+.animate-change .train-unit:nth-child(2) { animation-delay: 0.06s; }
+.animate-change .train-unit:nth-child(3) { animation-delay: 0.12s; }
+.animate-change .train-unit:nth-child(4) { animation-delay: 0.18s; }
+.animate-change .train-unit:nth-child(5) { animation-delay: 0.24s; }
+
+/* 「走行なし（回送）」に切り替わったときのフェードイン */
+.animate-change .no-train-text {
+  animation: train-slide-in 0.35s ease-out both;
+}
+
+/* 下段の解説バーが切り替わったときのフラッシュ（反転パタパタ風） */
+@keyframes info-bar-flash {
+  0% {
+    background-color: #2e5c36;
+  }
+  100% {
+    background-color: #111;
+  }
+}
+
+.animate-change .info-bar {
+  animation: info-bar-flash 0.6s ease-out;
+}
+.name-group {
+  display: inline-block;
+  max-width: 100%;
+}

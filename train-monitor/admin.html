@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>列車案内 操作パネル</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Firebaseログイン画面 -->
+  <div id="admin-login-screen" style="position:fixed; inset:0; background:#1a1a1a; color:#fff; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+    <h2 style="margin-bottom:8px;">🔒 部員専用 操作パネル</h2>
+    <p style="font-size:0.85rem; color:#ccc; margin-bottom:18px;">部内共有のパスワードを入力してログインしてください</p>
+    <input type="email" id="login-email" value="staff@nwuss-railway.local" style="padding:12px; font-size:1rem; border-radius:6px; border:none; width:260px; margin-bottom:10px;">
+    <input type="password" id="login-password" placeholder="パスワード" style="padding:12px; font-size:1rem; border-radius:6px; border:none; width:260px; margin-bottom:14px;">
+    <button type="button" id="login-submit-btn" style="padding:11px 32px; font-size:1rem; font-weight:bold; background:#b84a27; color:#fff; border:none; border-radius:6px; cursor:pointer;">ログイン</button>
+    <p id="login-error-msg" style="color:#ff6b6b; font-size:0.85rem; margin-top:12px; display:none;"></p>
+  </div>
+
+  <header class="admin-header">
+    <h1>走行列車 操作パネル</h1>
+    <div id="sync-status" class="sync-status ok">自動反映中</div>
+  </header>
+
+  <div id="error-banner" class="error-banner hidden"></div>
+
+  <main class="admin-container">
+    <section class="card">
+      <h2>最下部の注意書き（スクロール文字）</h2>
+      <input type="text" id="notice-input" class="text-input">
+    </section>
+
+    <!-- 番線切り替えタブ -->
+    <div class="track-tabs" id="track-tabs"></div>
+
+    <!-- 各番線の設定カード -->
+    <div id="tracks-form"></div>
+
+    <!-- 自由車両の追加フォーム -->
+    <section class="card">
+      <h2>臨時・持ち込み車両の自由登録</h2>
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">
+        リストにない車両をその場で追加できます（追加後、上のプルダウンから選択可能になります）。
+      </p>
+      <input type="text" id="custom-company" class="text-input" placeholder="鉄道会社名（例：JR西、近鉄、持ち込み など）">
+      <input type="text" id="custom-name" class="text-input" placeholder="形式名・列車名（例：381系 やくも）">
+      <input type="text" id="custom-desc" class="text-input" placeholder="解説文（電光掲示板に流れる説明文）">
+      <button type="button" id="add-custom-btn" class="add-custom-btn">＋ この車両をリストに追加する</button>
+
+      <div id="custom-trains-list" class="custom-trains-list"></div>
+    </section>
+
+    <!-- ▼ 一番下に配置：表示設定（スクロール速度・コンパクトテーマカラー） ▼ -->
+    <section class="card">
+      <h2>表示設定（速度・テーマカラー）</h2>
+      
+      <label class="slot-label" for="speed-range">
+        スクロール速度：<strong id="speed-label">ふつう（0.18秒/文字）</strong>
+      </label>
+      <input type="range" id="speed-range" min="0.08" max="0.40" step="0.02" value="0.18" style="width: 100%; margin: 4px 0 12px;">
+
+      <label class="slot-label">よく使う色</label>
+      <div class="preset-colors-row">
+        <button type="button" class="preset-color-dot" data-color="#b84a27" style="background:#b84a27;" aria-label="標準オレンジ"></button>
+        <button type="button" class="preset-color-dot" data-color="#004098" style="background:#004098;" aria-label="ブルー"></button>
+        <button type="button" class="preset-color-dot" data-color="#008000" style="background:#008000;" aria-label="グリーン"></button>
+        <button type="button" class="preset-color-dot" data-color="#f37021" style="background:#f37021;" aria-label="オレンジ"></button>
+        <button type="button" class="preset-color-dot" data-color="#d6001c" style="background:#d6001c;" aria-label="レッド"></button>
+        <button type="button" class="preset-color-dot" data-color="#8b0000" style="background:#8b0000;" aria-label="えんじ"></button>
+        <button type="button" class="preset-color-dot" data-color="#601986" style="background:#601986;" aria-label="マルーン"></button>
+        <button type="button" class="preset-color-dot" data-color="#0068b7" style="background:#0068b7;" aria-label="青"></button>
+        <button type="button" class="preset-color-dot" data-color="#009bbf" style="background:#009bbf;" aria-label="水色"></button>
+        <button type="button" class="preset-color-dot" data-color="#222222" style="background:#222222;" aria-label="ブラック"></button>
+      </div>
+
+      <div id="recent-colors-wrap" style="margin-top: 8px; display: none;">
+        <span class="slot-label">最近使った色</span>
+        <div id="recent-colors-list" style="display: flex; gap: 8px; margin-top: 4px;"></div>
+      </div>
+
+      <div class="color-wheel-container" style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #ddd;">
+        <canvas id="color-wheel" width="120" height="120"></canvas>
+        
+        <div class="color-controls">
+          <label class="slot-label" for="brightness-range">明るさ</label>
+          <input type="range" id="brightness-range" min="20" max="80" value="44" style="width: 100%; margin-bottom: 8px;">
+          
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div id="color-preview-box" style="width: 28px; height: 28px; border-radius: 6px; border: 1px solid #ccc; background: #b84a27;"></div>
+            <input type="text" id="theme-color-picker" value="#b84a27" maxlength="7" style="width: 85px; padding: 4px 6px; font-family: monospace; font-size: 0.9rem; border: 1px solid #ccc; border-radius: 4px;">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="js/trains-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+  <script>
+  window.onerror = function(msg, url, line) {
+    alert("エラー発生: " + msg + "\n場所: " + url + " (" + line + "行目)");
+  };
+  if (typeof TRAINS_MASTER === "undefined") alert("trains-data.js が読み込めていません");
+  else if (typeof firebase === "undefined") alert("Firebase SDK が読み込めていません");
+  else if (typeof subscribeState === "undefined") alert("storage.js が読み込めていません");
+</script>
+</body>
+</html>

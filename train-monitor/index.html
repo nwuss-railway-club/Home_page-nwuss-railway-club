@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>走行中の列車案内</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/monitor.css">
+</head>
+<body>
+  <header>
+    <div class="header-title">走行中の列車</div>
+    <div class="header-accent"></div>
+  </header>
+
+  <main class="grid-container" id="grid-container">
+    <!-- JSで1〜6番線を自動生成 -->
+  </main>
+
+  <footer>
+    <div class="marquee-wrap">
+      <div class="marquee-text" id="footer-notice"></div>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="js/trains-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/monitor.js"></script>
+</body>
+</body>
+</html>

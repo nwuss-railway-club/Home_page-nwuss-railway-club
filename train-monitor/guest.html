@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>走行中の列車一覧</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/guest.css">
+</head>
+<body>
+  <header class="guest-header" id="guest-header">
+    <h1>走行中の列車一覧</h1>
+    <p class="header-sub">気になる列車をタップすると詳しい解説が見られます</p>
+  </header>
+
+  <div class="notice-banner" id="guest-notice"></div>
+
+  <main class="guest-container" id="guest-tracks-list"></main>
+
+  <footer class="guest-footer">
+      <div class="container">
+    <p class="copyright">&copy; 2026<script>const y = new Date().getFullYear(); if (y > 2026) document.write('-' + y);</script> 奈良女子大学附属中等教育学校 鉄道同好会</p>
+</div>
+    展示車両にはお手を触れないようお願いいたします
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="js/trains-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/guest.js"></script>
+</body>
+</html>
