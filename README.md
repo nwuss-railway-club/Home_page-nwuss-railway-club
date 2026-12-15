@@ -14,7 +14,7 @@
 *(This repository manages the official website of the NWUSS Railway Club, welcoming both enthusiasts and beginners under our relaxed motto.)*
 
 ## 📁 ファイル構成 / Directory Structure
-CMSを使わず軽量なHTML/CSSで構築されています。詳細な一覧は公式リポジトリをご確認ください。
+CMSを使わず軽量なHTML/CSS/JavaScriptで構築されています。詳細な一覧は公式リポジトリをご確認ください。
 * `index.html`（トップページ）、`about.html`（紹介）、`projects.html`（活動内容）、`blog.html`（ブログ）、`gallery.html`（写真集）、`style.css`（デザイン定義）など。
 
 ## 🛠️ 技術構成 / Tech Stack
