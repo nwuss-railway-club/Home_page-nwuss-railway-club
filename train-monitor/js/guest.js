@@ -1,9 +1,6 @@
 const openKeys = new Set();
 
-function resolveGuestImage(train, seedIndex, isFourOrMore) {
-  if (isFourOrMore && train.img4Plus) {
-    return train.img4Plus;
-  }
+function resolveGuestImage(train, seedIndex) {
   if (Array.isArray(train.imgs) && train.imgs.length > 0) {
     const validImgs = train.imgs.filter(Boolean);
     if (validImgs.length > 0) {
@@ -33,7 +30,6 @@ function renderGuestPage() {
   for (let track = 1; track <= 6; track++) {
     const trainIds = state.tracks[track] || [];
     const imgSeeds = state.trackImgSeeds?.[track] || [];
-    const isFourOrMore = trainIds.length >= 4;
 
     const section = document.createElement("section");
     section.className = "track-section";
@@ -59,7 +55,7 @@ function renderGuestPage() {
         const key = `${track}-${idx}-${id}`;
         const seed = imgSeeds[idx] || 0;
         const cleanName = train.name.replace(/[\|\/]/g, "");
-        const bgImg = resolveGuestImage(train, seed, isFourOrMore);
+        const bgImg = resolveGuestImage(train, seed);
 
         const destName = (Array.isArray(train.imgNames) && train.imgNames[seed] && train.imgNames[seed] !== `名前${seed + 1}` && train.imgNames[seed] !== `名前１` && train.imgNames[seed] !== `名前２` && train.imgNames[seed] !== `名前３`)
           ? train.imgNames[seed]
