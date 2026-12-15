@@ -282,9 +282,9 @@ JR東海ではなく、JR西日本が計画した新幹線
     company: "JR東",
     name: "E231系",
     imgs: [
-      "images/jre_e231_1.png",
-      "images/jre_e231_2.png",
-      "images/jre_e231_3.png"
+      "images/jre_e231_1000_1.png",
+      "images/jre_e231_1000_2.png",
+      "images/jre_e231_1000_3.png"
     ],
     imgNames: ["名前１", "名前２", "名前３"],
     img4Plus: "images/jre_e231_4plus.png",
