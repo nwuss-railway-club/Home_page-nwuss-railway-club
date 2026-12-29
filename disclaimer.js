@@ -56,8 +56,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                                 
                                 <section class="popup-section-item">
                                 <h3>アクセス解析ツールについて / Access Analytics Tools</h3>
-                                <p>当ホームページでは、サイトの利用状況の把握や検索パフォーマンスの改善のために、Googleによるアクセス解析ツール「Googleアナリティクス」および「Google Search Console」を利用しています。Googleアナリティクスはトラフィックデータの収集のためにCookie（クッキー）を使用しておりますが、データは匿名で収集されており、個人を特定するものではありません。この機能はCookieを無効にすることで収集を拒否することができますので、お使いのブラウザの設定をご確認ください。</p>
-                                <p class="eng-text">This website uses Google Analytics and Google Search Console, tools provided by Google, to understand site usage and improve search performance. Google Analytics uses cookies to collect traffic data. This data is collected anonymously and does not identify individuals. You can refuse data collection by disabling cookies in your browser settings.</p>
+                                <p>当サイトではアクセス解析に「Googleアナリティクス」を利用しており、Cookieを通じて匿名のトラフィックデータを収集しています。ブラウザの設定でCookieを無効にすることで収集を拒否できます。データの収集・処理の仕組みについては、<a href="https://google.com" target="_blank" rel="noopener noreferrer">Googleのポリシーと規約ページ</a>をご覧ください。</p>
+                                <p class="eng-text">This site uses Google Analytics to collect anonymous traffic data via cookies, which you can disable in your browser settings. For details on how Google handles data, please see <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google's Privacy &amp; Terms</a>.</p>
                                 </section>
                                 
                                 <section class="popup-section-item">
