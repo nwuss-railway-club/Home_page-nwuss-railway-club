@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   const area = document.getElementById("disclaimer-mount");
   if (!area) return;
-  area.innerHTML = `<div class="big-disclaimer-wrapper">                    <!-- 開閉用の隠しチェックボックス -->
+  area.innerHTML = `<div class="big-disclaimer-wrapper">
+                    <!-- 開閉用の隠しチェックボックス -->
                     <input type="checkbox" id="popup-disclaimer-toggle" class="popup-check">
                     
                     <!-- ヘッダー右上に配置する起動ボタン -->
