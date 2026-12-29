@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   const mount = document.getElementById("disclaimer-mount");
   if (!mount) return;
-  mount.innerHTML = `<div class="big-disclaimer-wrapper">                                
+
+  mount.innerHTML = `                              
   <section class="popup-section-item">
   <h3>情報の正確性について / Accuracy of Information</h3>
   <p>当ホームページに掲載されている情報や活動内容は、可能な限り正確を期すよう努めておりますが、その完全性・正確性を保証するものではありません。予告なしに内容の変更や削除を行うことがあります。</p>
