@@ -1,20 +1,15 @@
-document.addEventListener("DOMContentLoaded", () => {
-  if (!document.getElementById("disclaimer-style")) {
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!document.querySelector('link[href*="style.css"]') && !document.getElementById("disclaimer-style")) {
+    const baseUrl = new URL("./style.css", document.currentScript?.src || location.href);
+    const cssText = await (await fetch(baseUrl)).text();
+    const startIdx = cssText.indexOf(".big-disclaimer-wrapper");
+    const endIdx = cssText.indexOf("/* =====", startIdx);
     const tag = document.createElement("style");
     tag.id = "disclaimer-style";
-    tag.textContent = `.big-disclaimer-wrapper{position:fixed;top:15px;right:15px;z-index:9998}`; // ← style.cssの免責事項CSS全体をここに入れる
+    tag.textContent = (startIdx !== -1 ? cssText.slice(startIdx, endIdx !== -1 ? endIdx : undefined) : "")
+      .replace("position: absolute;", "position: fixed;");
     document.head.appendChild(tag);
   }
-  const area = document.getElementById("disclaimer-mount");
-  if (!area) return;
-  area.innerHTML = `<div class="big-disclaimer-wrapper">
-                    <!-- 開閉用の隠しチェックボックス -->
-                    <input type="checkbox" id="popup-disclaimer-toggle" class="popup-check">
-                    
-                    <!-- ヘッダー右上に配置する起動ボタン -->
-                    <label for="popup-disclaimer-toggle" class="popup-open-btn">
-                        免責事項を確認する / Disclaimers
-                    </label>
   const area = document.getElementById("disclaimer-mount");
   if (!area) return;
   area.innerHTML = `<div class="big-disclaimer-wrapper">
