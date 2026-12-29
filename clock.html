@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>カスタム時計（現在時刻同期機能付き）</title>
+    <title>カスタム時計</title>
     <link rel="icon" href="images/logo.png" type="image/png" sizes="32x32">
     <style>
         body {
@@ -23,7 +23,7 @@
         /* コントローラーのスタイル */
         .controls {
             position: absolute;
-            top: 20px;
+            top: 55px;
             background: rgba(255, 255, 255, 0.1);
             padding: 15px;
             border-radius: 8px;
@@ -100,59 +100,12 @@
         .time:hover {
             text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
         }
-                /* 免責事項ポップアップの外枠 */
-        #disclaimer-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* 免責事項ポップアップの白い箱 */
-        .disclaimer-popup-content {
-            background: #fff;
-            padding: 25px;
-            border-radius: 8px;
-            max-width: 600px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            text-align: left;
-            color: #333 !important;
-        }
-        .disclaimer-popup-content h2, 
-        .disclaimer-popup-content h3, 
-        .disclaimer-popup-content p,
-        .disclaimer-popup-content strong {
-            color: #333 !important;
-        }
-        .popup-section-item {
-            margin-bottom: 20px;
-        }
-        .eng-text {
-            font-size: 0.85em;
-            color: #666 !important;
-            font-style: italic;
-            margin-top: 5px;
-        }
     </style>
 </head>
 <body>
 
     <!-- コントローラー部分 -->
     <div class="controls" id="controlsContainer">
-        <!-- 免責事項ボタン -->
-        <button type="button" id="open-disclaimer-btn" style="background: none; border: 1px solid #aaa; color: #fff !important; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: bold;">
-            ⚠ 免責事項 / Disclaimer
-        </button>
         <!-- 戻る -->
         <button type="button" id="open-disclaimer-btn" style="background: none; border: 3px solid #aaa; color: #fff !important; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 0.9em; font-weight: bold;">
             <a href="index.html" class="active">ホーム</a>
@@ -199,47 +152,10 @@
 
     <!-- 時計表示部分 -->
     <div id="clock" class="time" onclick="toggleControls()">00:00:00</div>
-    <!-- 免責事項ポップアップ本体 -->
-    <div id="disclaimer-overlay">
-        <div class="disclaimer-popup-content">
-            <button id="close-disclaimer-x" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: #999;">✕</button>
-            <h2>免責事項 / Disclaimers</h2>
-            
-            <section class="popup-section-item">
-                <h3>情報の正確性について / Accuracy of Information</h3>
-                <p>当ホームページに掲載されている情報や活動内容は、可能な限り正確を期すよう努めておりますが、その完全性・正確性を保証するものではありません。予告なしに内容の変更や削除を行うことがあります。</p>
-                <p class="eng-text">While we strive to ensure that the information on this website is as accurate as possible, we do not guarantee its completeness or accuracy. Content may be changed or deleted without prior notice.</p>
-            </section>
-
-            <section class="popup-section-item">
-                <h3>損害等の責任について / Limitation of Liability</h3>
-                <p>当ホームページの利用、または掲載された情報によって生じたトラブル・損失・損害について、当同好会および学校側は<strong>一切の責任を負いかねます</strong>のであらかじめご了承ください。</p>
-                <p class="eng-text">Please note that the Railway Club and the school shall not be held liable for any issues, loss, or damage arising from the use of this website or the information contained herein.</p>
-            </section>
-
-            <section class="popup-section-item">
-                <h3>外部リンクについて / Links to External Sites</h3>
-                <p>当ホームページからリンクやバナーなどによって他のサイトに移動された場合、その移動先サイトで提供される情報やサービス等について、当同好会および学校側は<strong>一切の責任を負いかねます。</strong></p>
-                <p class="eng-text">No responsibility or liability is assumed for any information, services, or content provided on external websites linked from this site.</p>
-            </section>
-
-            <section class="popup-section-item">
-                <h3>著作権について / Copyright</h3>
-                <p>当ホームページに掲載されているすべてのコンテンツ（文章、写真、画像、動画等）の著作権は、当同好会または各権利者に帰属します。これらを無断で転載、複製、改変、販売、または直リンクする行為は<strong>固く禁じます</strong>。</p>
-                <p class="eng-text">All content on this website, including text, photographs, images, and videos, is protected by copyright owned by the Railway Club or their respective owners. Unauthorized reproduction, duplication, modification, distribution, or hotlinking of any content is strictly prohibited.</p>
-            </section>
-
-            <section class="popup-section-item">
-                <h3>本ツールの利用について / Use of This Tool</h3>
-                <p>当ホームページで提供しているカスタム時計（倍速機能等を含む）の表示および動作について、その正確性や同期の完全性を保証するものではありません。本ツールの利用によって生じた、いかなるスケジュール上のトラブルや損害についても、当同好会および学校側は<strong>一切の責任を負いかねます。</strong></p>
-                <p class="eng-text">We do not guarantee the absolute accuracy or synchronization of the custom clock tool provided on this website. The Railway Club and the school assume no responsibility or liability for any scheduling issues, losses, or inconveniences resulting from the use of this tool.</p>
-            </section>
-
-            <div style="text-align: center; margin-top: 25px;">
-                <button id="close-disclaimer-btn" style="background: #333; color: #fff; padding: 8px 20px; border: none; border-radius: 4px; cursor: pointer;">確認して閉じる / Close</button>
-            </div>
-        </div>
-    </div>
+    <!-- 免責事項ここから -->
+                <div id="disclaimer-mount"></div>
+                <script src="disclaimer.js"></script>
+    <!-- 免責事項ここまで --> 
     <script>
         let virtualTime = new Date();
         let speedInput = document.getElementById('speed');
@@ -419,23 +335,6 @@ document.addEventListener('fullscreenchange', () => {
 });
     // ページが開いた瞬間に、一回目の時計表示を実行（これで00:00:00になります）
     updateClockDisplay();
-
-    // ----------------------------------------------------
-    // 免責事項ポップアップを開閉するためのプログラム
-    // ----------------------------------------------------
-    const openBtn = document.getElementById('open-disclaimer-btn');
-    const closeBtn = document.getElementById('close-disclaimer-btn');
-    const closeX = document.getElementById('close-disclaimer-x');
-    const overlay = document.getElementById('disclaimer-overlay');
-
-    if (openBtn && overlay) openBtn.addEventListener('click', () => overlay.style.display = 'flex');
-    if (closeBtn && overlay) closeBtn.addEventListener('click', () => overlay.style.display = 'none');
-    if (closeX && overlay) closeX.addEventListener('click', () => overlay.style.display = 'none');
-    if (overlay) {
-        overlay.addEventListener('click', (e) => {
-            if (e.target === overlay) overlay.style.display = 'none';
-        });
-    }
     </script>
 
 </body>
