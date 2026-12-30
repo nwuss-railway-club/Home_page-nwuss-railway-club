@@ -1,6 +1,10 @@
+const scriptSrc = document.currentScript?.src;
 document.addEventListener("DOMContentLoaded", async () => {
-  if (!document.querySelector('link[href*="style.css"]') && !document.getElementById("disclaimer-style")) {
-    const baseUrl = new URL("./style.css", document.currentScript?.src || location.href);
+  const hasSiteCss = document.querySelector('link[href*="style.css"]');
+  const hasGameCss = document.querySelector('link[href*="style2.css"]');
+
+  if (!hasSiteCss && !hasGameCss && !document.getElementById("disclaimer-style")) {
+    const baseUrl = new URL("./style.css", scriptSrc || location.href);
     const cssText = await (await fetch(baseUrl)).text();
     const startIdx = cssText.indexOf(".big-disclaimer-wrapper");
     const endIdx = cssText.indexOf("/* =====", startIdx);
@@ -10,16 +14,19 @@ document.addEventListener("DOMContentLoaded", async () => {
       .replace("position: absolute;", "position: fixed;");
     document.head.appendChild(tag);
   }
+
   const area = document.getElementById("disclaimer-mount");
   if (!area) return;
+
+  const toggleId = hasGameCss ? "disclaimer-toggle" : "popup-disclaimer-toggle";
+  const openBtnHtml = hasGameCss ? "" : `<label for="${toggleId}" class="popup-open-btn">免責事項を確認する / Disclaimers</label>`;
+
   area.innerHTML = `<div class="big-disclaimer-wrapper">
                     <!-- 開閉用の隠しチェックボックス -->
-                    <input type="checkbox" id="popup-disclaimer-toggle" class="popup-check">
+                    <input type="checkbox" id="${toggleId}" class="popup-check">
                     
                     <!-- ヘッダー右上に配置する起動ボタン -->
-                    <label for="popup-disclaimer-toggle" class="popup-open-btn">
-                        免責事項を確認する / Disclaimers
-                    </label>
+                    ${openBtnHtml}
                     
                     <!-- ボタンを押したら画面全体を覆う黒い背景 -->
                     <div class="popup-overlay-bg">
@@ -27,7 +34,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         <div class="popup-content-window">
                             <div class="popup-header">
                                 <h2>免責事項 / Disclaimers</h2>
-                                <label for="popup-disclaimer-toggle" class="popup-close-x">✕</label>
+                                <label for="${toggleId}" class="popup-close-x">✕</label>
                             </div>
                             
                             <div class="popup-body">
@@ -86,7 +93,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                             </div>
                             
                             <div class="popup-footer">
-                                <label for="popup-disclaimer-toggle" class="popup-close-btn">確認して閉じる / Close</label>
+                                <label for="${toggleId}" class="popup-close-btn">確認して閉じる / Close</label>
                             </div>
                         </div>
                     </div>
