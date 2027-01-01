@@ -4,7 +4,7 @@ const clubNews = [
     date: "2027/1/1",
     tag: "更新",
     color: "#2a9d8f",
-    html: "ブログを更新いたしました。<a href="blog.html">こちらよりご覧ください。</a>"
+    html: 'ブログを更新いたしました。<a href="blog.html">こちらよりご覧ください。</a>'
   },
     {
     date: "2026/12/30",
